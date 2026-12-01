@@ -7,7 +7,7 @@ SeatSync is a phone app for the operations manager of a professional sports team
 LINKS
 -----
 Marketing web page:        https://miadiperna.github.io/Module_4/module4-app/seatsync/
-App demo (tap-through):    https://miadiperna.github.io/Module_4/module4-app/seatsync/app.html
+App (opens full screen):   https://miadiperna.github.io/Module_4/module4-app/seatsync/#app
 Full commercial (45 s):    https://miadiperna.github.io/Module_4/module4-app/media/ad/seatsync-ad.mp4
 12-second cut (loop):      https://miadiperna.github.io/Module_4/module4-app/media/ad-short/seatsync-ad-short.mp4
 Quick version (45 s):      https://miadiperna.github.io/Module_4/module4-app/media/ad-quick/seatsync-ad-quick.mp4
