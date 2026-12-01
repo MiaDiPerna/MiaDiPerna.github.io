@@ -82,10 +82,23 @@ body { display: flex; align-items: center; justify-content: center; overflow: hi
 .detail { position: absolute; left: 14px; right: 14px; top: 84px; }
 .detail div { display: flex; justify-content: space-between; font-size: 15px; font-weight: 600; height: 30px; align-items: center; border-top: 1px solid var(--n30); }
 .detail div.d { font-weight: 800; font-size: 17px; }
-#banner { position: absolute; left: 14px; top: 0; width: 324px; height: 86px; border: 2px solid var(--navy); border-radius: 18px; background: var(--white); display: flex; align-items: center; gap: 12px; padding: 0 14px; }
-#banner small { display: block; font-size: 12px; font-weight: 700; color: var(--n55); }
-#banner b { display: block; font-size: 19px; font-weight: 800; }
-#banner i { display: block; font-size: 13px; font-style: normal; font-weight: 600; }
+/* in-app warning on Home (the real app shows a warning, not a phone notification) */
+#warn { position: absolute; left: 20px; top: 476px; width: 312px; height: 62px; border: 2px solid var(--navy); border-radius: 14px; background: #FDF0D9; display: flex; flex-direction: column; justify-content: center; padding: 0 14px; transform-origin: 50% 0; }
+#warn small { font-size: 12px; font-weight: 700; color: var(--n55); }
+#warn b { font-size: 16px; font-weight: 800; }
+.gcard .pill { top: 12px; background: #F4A62A; border-color: #F4A62A; color: var(--navy); }
+/* typing boxes on the Game screen */
+.srow .inp { min-width: 96px; height: 36px; border: 2px solid var(--n30); border-radius: 8px; display: flex; align-items: center; justify-content: flex-end; padding: 0 10px; font-weight: 800; }
+.srow .inp.on { border-color: var(--navy); }
+.savebtn { position: absolute; left: 20px; top: 432px; width: 312px; height: 48px; border-radius: 12px; background: var(--navy); color: var(--white); display: flex; align-items: center; justify-content: center; font-size: 17px; font-weight: 800; }
+#savedTxt { position: absolute; left: 20px; top: 490px; width: 312px; text-align: center; font-size: 14px; font-weight: 700; }
+/* Payouts and Invite staff buttons, as on the real Home screen */
+.hbtns { position: absolute; left: 0; top: 700px; width: 352px; height: 72px; border-top: 2px solid var(--navy); display: flex; gap: 12px; padding: 12px 20px; }
+.hbtn { flex: 1; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 16px; font-weight: 800; border: 2px solid var(--navy); }
+.hbtn.fill { background: var(--navy); color: var(--white); }
+/* each website's own count, read off the website by the manager */
+.scard .cnt { position: absolute; left: 22px; top: 58px; font-size: 15px; font-weight: 700; color: var(--n55); white-space: nowrap; }
+.scard .cnt b { display: block; font-size: 34px; font-weight: 800; color: var(--navy); letter-spacing: -.02em; }
 
 /* overlay pieces */
 #cardsClip { position: absolute; left: 490px; top: 0; width: 590px; height: 1080px; overflow: hidden; }
@@ -144,19 +157,22 @@ body { display: flex; align-items: center; justify-content: center; overflow: hi
       <div class="apphead"><svg width="32" height="32" viewBox="0 0 100 100"><rect width="100" height="100" rx="24" fill="#1B2A4A"/><g stroke="#FFF" stroke-width="8" stroke-linecap="round" fill="none"><path d="M22 30 C40 30 44 50 58 50"/><path d="M22 50 L58 50"/><path d="M22 70 C40 70 44 50 58 50"/><path d="M58 50 L78 50"/></g></svg>SeatSync</div>
       <div class="pane" id="paneHome">
         <div class="lbl" style="top:8px">Games</div>
-        <div class="gcard" id="g1" style="top:36px"><div class="t">vs. Harbor Hawks</div><div class="d">Sat, Nov 14</div><div class="stats"><div class="stat"><small>Sold</small><b id="g1s"></b></div><div class="stat"><small>Seats left</small><b id="g1l"></b></div></div><div class="track"><div id="g1b"></div></div></div>
-        <div class="gcard" id="g2" style="top:180px"><div class="t">vs. Bay Rockets</div><div class="d">Sun, Nov 22</div><div class="stats"><div class="stat"><small>Sold</small><b id="g2s"></b></div><div class="stat"><small>Seats left</small><b id="g2l"></b></div></div><div class="track"><div id="g2b"></div></div></div>
+        <div class="gcard" id="g1" style="top:36px"><div class="t">vs. Bay Rockets</div><div class="d">Sun, Nov 22</div><div class="stats"><div class="stat"><small>Sold</small><b id="g1s"></b></div><div class="stat"><small>Seats left</small><b id="g1l"></b></div></div><div class="track"><div id="g1b"></div></div><div class="pill" id="g1p">10% left</div></div>
+        <div class="gcard" id="g2" style="top:180px"><div class="t">vs. Harbor Hawks</div><div class="d">Sat, Nov 28</div><div class="stats"><div class="stat"><small>Sold</small><b id="g2s"></b></div><div class="stat"><small>Seats left</small><b id="g2l"></b></div></div><div class="track"><div id="g2b"></div></div></div>
         <div class="gcard" id="g3" style="top:324px"><div class="t">vs. Iron Bulls</div><div class="d">Sat, Dec 5</div><div class="stats"><div class="stat"><small>Sold</small><b id="g3s"></b></div><div class="stat"><small>Seats left</small><b id="g3l"></b></div></div><div class="track"><div id="g3b"></div></div></div>
+        <div id="warn"><small>SeatSync warning</small><b>10% of seats or fewer left: vs. Bay Rockets</b></div>
       </div>
       <div class="pane" id="paneGame">
         <div class="back" id="backBtn">&lsaquo; Home</div>
-        <div style="position:absolute;left:20px;top:48px;font-size:24px;font-weight:800;letter-spacing:-.02em">vs. Harbor Hawks</div>
-        <div class="big" style="top:94px"><div class="stat"><small>Sold</small><b id="gmS"></b></div><div class="stat"><small>Seats left</small><b id="gmL"></b></div></div>
-        <div class="lbl" style="top:178px">By website</div>
-        <div class="srow" style="top:200px">TixHub<span id="sr0"></span></div>
-        <div class="srow" style="top:254px">SeatDash<span id="sr1"></span></div>
-        <div class="srow" style="top:308px">GoTix<span id="sr2"></span></div>
-        <div class="srow" style="top:362px">FanRow<span id="sr3"></span></div>
+        <div style="position:absolute;left:20px;top:48px;font-size:24px;font-weight:800;letter-spacing:-.02em">vs. Bay Rockets</div>
+        <div class="big" style="top:94px"><div class="stat"><small>Total sold</small><b id="gmS"></b></div><div class="stat"><small>Seats left</small><b id="gmL"></b></div></div>
+        <div class="lbl" style="top:178px">Tickets sold by website</div>
+        <div class="srow" style="top:200px">TixHub<span class="inp" id="sr0"></span></div>
+        <div class="srow" style="top:254px">SeatDash<span class="inp" id="sr1"></span></div>
+        <div class="srow" style="top:308px">GoTix<span class="inp" id="sr2"></span></div>
+        <div class="srow" style="top:362px">FanRow<span class="inp" id="sr3"></span></div>
+        <div class="savebtn" id="saveBtn">Save</div>
+        <div id="savedTxt">Saved.</div>
       </div>
       <div class="pane" id="panePay">
         <div style="position:absolute;left:20px;top:4px;font-size:24px;font-weight:800;letter-spacing:-.02em">Payouts</div>
@@ -166,8 +182,7 @@ body { display: flex; align-items: center; justify-content: center; overflow: hi
           <div class="detail"><div><span>Sold</span><span>$88,150</span></div><div><span>Paid</span><span>$84,900</span></div><div class="d"><span>Difference</span><span>$3,250</span></div></div></div>
         <div class="prow" id="p3"><div class="n">FanRow</div><div class="m">Sold $23,600 · Paid $23,600</div><div class="pill" id="pp3">Matches</div></div>
       </div>
-      <div class="tabs"><div class="tab" id="tHome">Home<div class="ul" id="ulHome"></div></div><div class="tab" id="tPay">Payouts<div class="ul" id="ulPay"></div></div><div class="tab">Invite staff</div></div>
-      <div id="banner"><svg width="38" height="38" viewBox="0 0 100 100"><rect width="100" height="100" rx="24" fill="#1B2A4A"/><g stroke="#FFF" stroke-width="8" stroke-linecap="round" fill="none"><path d="M22 30 C40 30 44 50 58 50"/><path d="M22 50 L58 50"/><path d="M22 70 C40 70 44 50 58 50"/><path d="M58 50 L78 50"/></g></svg><div><small>SeatSync</small><b>10% of seats left</b><i>vs. Bay Rockets</i></div></div>
+      <div class="hbtns"><div class="hbtn fill" id="payBtn">Payouts</div><div class="hbtn">Invite staff</div></div>
     </div>
   </div></div>
 
@@ -280,15 +295,15 @@ ROWS.forEach((r, i) => r.forEach((v, j) => grid.insertAdjacentHTML('beforeend',
 // site cards + lines (scene 3)
 const CARD_CY = [365, 519, 673, 827];
 const cc = $('cardsClip'), lines = $('lines');
+// Bay Rockets sales as each website reports them; the manager types these into SeatSync
+const ROCKETS = [3600, 3120, 2410, 1670]; // total 10,800 of 12,000 seats = 10% left
 SITES.forEach((s, i) => {
-  cc.insertAdjacentHTML('beforeend', `<div class="scard" id="sc${i}"><div class="nm">${s}</div>` +
-    [...Array(8)].map((_, k) => `<div class="seat${k === 5 ? ' key' : ''}" id="st${i}_${k}" style="left:${22 + k * 40}px"></div>`).join('') + `</div>`);
-  lines.insertAdjacentHTML('beforeend', `<path id="ln${i}" pathLength="1" d="M490 ${560 + i * 20} C 545 ${560 + i * 20}, 545 ${CARD_CY[i]}, 600 ${CARD_CY[i]}"/>`);
+  cc.insertAdjacentHTML('beforeend', `<div class="scard" id="sc${i}"><div class="nm">${s}</div><div class="cnt" id="cn${i}">Tickets sold<b>${fmt(ROCKETS[i])}</b></div></div>`);
 });
 
 const hook = buildWords($('tHook'), 'How many tickets did we sell?');
 const fam = buildWords($('tFam'), 'Sound familiar?');
-const CAPS = ['Every website. One live count.', 'Sold here. Gone everywhere.', '10% of seats left', "Payout doesn't match? Flagged."];
+const CAPS = ['Every website. One count.', 'Type in each website. Get one total.', 'Warns at 10% of seats left.', "Payout doesn't match? Flagged."];
 const capEl = $('tCap');
 capEl.innerHTML = CAPS.map((c, i) => `<div id="cap${i}" style="position:absolute;left:0;width:1080px;top:0">${c.split(' ').map(w => `<span class="mask"><span>${w}</span></span>`).join(' ')}</div>`).join('');
 const capWords = CAPS.map((_, i) => [...$('cap' + i).querySelectorAll('.mask>span')]);
@@ -396,44 +411,54 @@ function seek(t) {
   show($('tFam'), t > 12.5 && t < 15.6);
 
   // ===== scene 3: the app =====
-  const sold1 = 9114 + Math.min(6, Math.floor(Math.max(0, t - 15.5) / BEAT)) + (t >= B(9) ? 1 : 0);
-  let sold2 = 10632 + Math.min(8, Math.floor(Math.max(0, t - 15.5) / BEAT));
-  sold2 = Math.round(lerp(sold2, 10800, E.io(prog(t, 23.6, B(14) - .05))));
-  const sold3 = 6405 + Math.min(5, Math.floor(Math.max(0, t - 15.8) / BEAT));
-  [[sold1, 1], [sold2, 2], [sold3, 3]].forEach(([v, i]) => { $(`g${i}s`).textContent = fmt(v); $(`g${i}l`).textContent = fmt(12000 - v); $(`g${i}b`).style.width = (v / 120) + '%'; });
+  // Nothing updates by itself: the Rockets total only changes when the manager types the numbers and taps Save (B10).
+  const SAVE = B(10);
+  const rocketsOld = 9240, rocketsNew = ROCKETS.reduce((a, b) => a + b, 0);
+  const sold1 = Math.round(lerp(rocketsOld, rocketsNew, E.out(prog(t, SAVE + .05, SAVE + .55))));
+  [[sold1, 1], [9121, 2], [6405, 3]].forEach(([v, i]) => { $(`g${i}s`).textContent = fmt(v); $(`g${i}l`).textContent = fmt(12000 - v); $(`g${i}b`).style.width = (v / 120) + '%'; });
+  show($('g1p'), t >= SAVE);
   $('gmS').textContent = fmt(sold1); $('gmL').textContent = fmt(12000 - sold1);
-  [3410 + (t >= B(9) ? 1 : 0), 2950, 1880, 880].forEach((v, i) => $('sr' + i).textContent = fmt(v));
+  // typing each website's count into its box, one row after another
+  const TYPE0 = B(7) + .55, TPER = (SAVE - .2 - TYPE0) / 4;
+  ROCKETS.forEach((v, i) => {
+    const s = fmt(v), a = TYPE0 + i * TPER;
+    const n = clamp(Math.floor((t - a) / (TPER * .75 / s.length)) + 1, 0, s.length);
+    const active = t >= a && t < a + TPER && t < SAVE;
+    const caret = active && Math.floor(t * 4) % 2 === 0 ? '<span class="caret" style="height:20px"></span>' : '';
+    $('sr' + i).innerHTML = (t < a ? '' : s.slice(0, n)) + caret;
+    $('sr' + i).className = 'inp' + (active ? ' on' : '');
+  });
+  show($('savedTxt'), t >= SAVE + .1);
 
-  // panes: home -> game (click B7) -> home (click B11) -> payouts (click B17)
+  // panes: home -> game (click B7) -> Save (click B10) -> home (click B11) -> payouts (click B17)
   const toGame = E.io(prog(t, B(7) + .08, B(7) + .5)), toHome = E.io(prog(t, B(11) + .08, B(11) + .5)), toPay = E.io(prog(t, B(17) + .08, B(17) + .5));
   const homeX = t < B(11) ? -352 * toGame : -352 * toPay;
   set($('paneHome'), { transform: `translateX(${homeX}px)` });
   set($('paneGame'), { transform: `translateX(${t < B(11) ? 352 * (1 - toGame) : 352 * toHome}px)` });
   set($('panePay'), { transform: `translateX(${352 * (1 - toPay)}px)` });
-  const payOn = t >= B(17) + .08;
-  $('tHome').className = 'tab' + (payOn ? '' : ' on'); $('tPay').className = 'tab' + (payOn ? ' on' : '');
-  show($('ulHome'), !payOn); show($('ulPay'), payOn);
   // click feedback on tapped targets
   const press = (a) => (t >= a && t < a + .22);
   $('g1').style.background = press(B(7)) ? 'rgba(27,42,74,.15)' : '#FFFFFF';
+  $('saveBtn').style.background = press(SAVE) ? '#0E1A33' : '';
   $('backBtn').style.background = press(B(11)) ? 'rgba(27,42,74,.15)' : 'transparent';
-  $('tPay').style.background = press(B(17)) ? 'rgba(27,42,74,.15)' : 'transparent';
+  $('payBtn').style.background = press(B(17)) ? '#0E1A33' : '';
   // payouts: rows, stamps, flagged detail (click B22)
   const open = 130 * E.io(prog(t, B(22) + .06, B(22) + .5));
   const rowY = [48, 144, 240, 336 + open];
   rowY.forEach((y, i) => { set($('p' + i), { top: y + 'px', height: (i === 2 ? 84 + open : 84) + 'px', background: (i === 2 && press(B(22))) ? 'rgba(27,42,74,.15)' : '#FFFFFF' }); });
   [B(18), B(18.5), B(19), B(19.5)].forEach((a, i) => { const k = E.out5(prog(t, a, a + .25)); set($('pp' + i), { transform: `scale(${k})`, visibility: k > .01 ? 'visible' : 'hidden' }); });
-  // notification banner at B14
-  const by = kf(t, [[B(14) - .35, -100], [B(14), 14, E.out], [B(17) - .6, 14], [B(17) - .25, -100, E.in]]);
-  set($('banner'), { transform: `translateY(${by}px)` });
+  // in-app warning on Home at B14 (stays on Home; it slides away with the Home screen)
+  const wk = E.out5(prog(t, B(14) - .05, B(14) + .3));
+  set($('warn'), { transform: `scaleY(${wk})`, opacity: wk, visibility: wk > .01 ? 'visible' : 'hidden' });
   // app content slides up out of the way when the phone becomes the white card
   const appUp = -800 * E.in(prog(t, 37.67, 38.2));
   ['paneHome', 'paneGame', 'panePay'].forEach(id => $(id).style.top = (100 + appUp) + 'px');
-  document.querySelector('#app .tabs').style.top = (700 + appUp) + 'px';
+  document.querySelector('#app .hbtns').style.top = (700 + appUp) + 'px';
   document.querySelector('#app .apphead').style.top = (44 + appUp) + 'px';
   document.querySelector('#app .status').style.top = (12 + appUp) + 'px';
 
-  // site labels emerge from the phone, lines connect, then grow into cards
+  // each ticket website slides in beside the phone, then opens to show its own count (not connected to SeatSync)
+  show(lines, false);
   SITES.forEach((sn, i) => {
     const a = 15.95 + i * .12;
     let x = kf(t, [[a, -300], [a + .6, 110, E.out]]);
@@ -441,13 +466,10 @@ function seek(t) {
     const grow = E.io(prog(t, B(7) + .25 + i * .06, B(7) + .75 + i * .06));
     const w = lerp(196, 380, grow), h = lerp(64, 130, grow);
     set($('sc' + i), { transform: `translate(${x}px,${CARD_CY[i] - h / 2}px)`, width: w + 'px', height: h + 'px', visibility: (t > a && t < 23.2) ? 'visible' : 'hidden' });
-    const ln = $('ln' + i);
-    const d0 = 1 - E.io(prog(t, 16.45 + i * .1, 17.2 + i * .1)), d1 = E.io(prog(t, 19.0, 19.45));
-    set(ln, { strokeDasharray: '1 1', strokeDashoffset: (d0 - d1) + '', visibility: (t > 16.4 && t < 19.5) ? 'visible' : 'hidden' });
-    // the seat: sells on TixHub, vanishes from the rest
-    const key = $(`st${i}_5`);
-    if (i === 0) { const k = t >= B(9); set(key, { background: k ? '#1B2A4A' : 'transparent', transform: `scale(${k ? 1 : 1})` }); }
-    else { const k = E.in(prog(t, B(9) + .1 + i * .1, B(9) + .3 + i * .1)); set(key, { transform: `scale(${1 - k})` }); }
+    // the count being typed right now is highlighted on its website
+    const typingNow = t >= TYPE0 + i * TPER && t < TYPE0 + (i + 1) * TPER && t < SAVE;
+    set($('sc' + i), { background: typingNow ? '#FDF0D9' : '#FFFFFF' });
+    $('cn' + i).style.opacity = clamp((grow - .5) * 2);
   });
 
   // captions
@@ -486,12 +508,13 @@ function seek(t) {
 
   // ===== cursor (drives the app with real clicks) =====
   const C = [
-    [18.6, 1130, 1120], [19.45, 300, 412, E.io], [B(7) + .3, 300, 412], [B(7) + 1.0, 400, 760, E.io], [B(11) - .9, 400, 760], [B(11) - .25, 168, 318, E.io],
-    [B(11) + .55, 168, 318], [24.0, 690, 640, E.io], [B(17) - .35, 690, 640], [B(17) - .05, 542, 944, E.io],
-    [B(22) - .5, 542, 944], [B(22) - .05, 590, 492, E.io], [32.6, 590, 492], [33.8, 1140, 1160, E.in],
+    [18.6, 1130, 1120], [19.45, 300, 412, E.io], [B(7) + .3, 300, 412], [B(7) + 1.0, 330, 790, E.io], [B(10) - .45, 330, 790], [B(10) - .05, 300, 760, E.io],
+    [B(10) + .25, 300, 760], [B(11) - .25, 168, 318, E.io],
+    [B(11) + .55, 168, 318], [24.0, 690, 640, E.io], [B(17) - .35, 690, 640], [B(17) - .05, 459, 940, E.io],
+    [B(22) - .5, 459, 940], [B(22) - .05, 590, 584, E.io], [32.6, 590, 584], [33.8, 1140, 1160, E.in],
   ];
   const cx = kf(t, C.map(c => [c[0], c[1], c[3]])), cy = kf(t, C.map(c => [c[0], c[2], c[3]]));
-  const clicks = [B(7), B(11), B(17), B(22)];
+  const clicks = [B(7), B(10), B(11), B(17), B(22)];
   let cs = 1; clicks.forEach(a => { if (t >= a - .06 && t < a + .16) cs = .82; });
   set($('cursor'), { transform: `translate(${cx - 4}px,${cy - 4}px) scale(${cs})`, visibility: (t > 18.5 && t < 34) ? 'visible' : 'hidden' });
 }

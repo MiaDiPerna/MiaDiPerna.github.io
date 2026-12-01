@@ -3,11 +3,9 @@
 > Based on the interviews from 2026-11-10. The survey answers came in on Nov 12 (2 responses, see `evidence.md`). They didn't change this plan, because neither respondent has done the job, so their answers were guesses. Revisit the plan if someone who works in team ticketing or operations answers.
 
 ## In one sentence
-[WHAT THE APP DOES.]
 **SeatSync** is a phone app for the operations manager of a professional sports team. The manager types in ticket sales from every website the team sells on, and SeatSync shows one total, warns when a game is close to selling out, and checks that each website pays what it owes.
 
 ## What someone does with it
-[STEP BY STEP, FROM OPENING IT ON THEIR PHONE TO FINISHING THE TASK.]
 
 **First time only:**
 1. Open SeatSync.
@@ -27,7 +25,6 @@
 4. Tap a flagged website to see what it sold, what it paid, and the difference.
 
 ## The screens
-[EACH SCREEN: WHAT IT SHOWS, WHAT YOU CAN TAP, WHAT HAPPENS WHEN YOU TAP IT.]
 
 **1. Your websites** (first time, or from "Edit websites" on Home)
 - **Shows:** the list of websites the team sells tickets on.
@@ -60,7 +57,6 @@
 There are only these five screens. Everything is saved on the phone or computer it was typed into.
 
 ## What it does not do
-[THE FEATURES YOU ARE LEAVING OUT ON PURPOSE.]
 SeatSync does only the things in the one-sentence description. It does not:
 - log in to or connect to ticket websites (the manager types the numbers in)
 - take sold seats off other websites (the manager does this by hand)
@@ -79,7 +75,6 @@ SeatSync does only the things in the one-sentence description. It does not:
 Anything not listed in "The screens" is not part of SeatSync.
 
 ## Where the information comes from
-[WHAT THE PERSON TYPES IN, AND WHAT THE APP ALREADY KNOWS.]
 
 **What the manager types in:** the name of each ticket website, each game's name, date, and total seats, how many tickets each website sold per game, what each website sold and paid, and the email of each staff member to invite.
 

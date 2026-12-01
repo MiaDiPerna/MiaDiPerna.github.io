@@ -1,142 +1,160 @@
 SEATSYNC - MODULE 4 PROJECT
-MGMT 342 - Mia DiPerna - November 12, 2026
+MGMT 342 - Mia DiPerna - updated December 1, 2026
 
-SeatSync is a phone app for the operations manager of a professional sports team. It connects every website the team sells tickets on, shows one live total, stops overselling, and checks that each website pays what it owes.
+SeatSync is a phone app for the operations manager of a professional sports team. The manager types in ticket sales from every website the team sells on, and SeatSync shows one total per game, warns when a game has 10% of seats or fewer left, and flags any website whose payout doesn't match its sales.
+
+How to run the app: open seatsync/index.html in a web browser and click "Open SeatSync." Full steps are in README.md.
 
 
 LINKS
 -----
-Marketing web page:        https://miadiperna.github.io/Module_4/module4-app/seatsync/
+Website and app:           https://miadiperna.github.io/Module_4/module4-app/seatsync/
 App (opens full screen):   https://miadiperna.github.io/Module_4/module4-app/seatsync/#app
-Full commercial (45 s):    https://miadiperna.github.io/Module_4/module4-app/media/ad/seatsync-ad.mp4
+The commercial (45 s):     https://miadiperna.github.io/Module_4/module4-app/media/ad/seatsync-ad.mp4
 12-second cut (loop):      https://miadiperna.github.io/Module_4/module4-app/media/ad-short/seatsync-ad-short.mp4
-Quick version (45 s):      https://miadiperna.github.io/Module_4/module4-app/media/ad-quick/seatsync-ad-quick.mp4
+App recording (20 s):      https://miadiperna.github.io/Module_4/module4-app/media/ad-app/seatsync-app-ad.mp4
 Showreel (15 s):           https://miadiperna.github.io/Module_4/module4-app/media/showreel/showreel.mp4
+Early draft (45 s):        https://miadiperna.github.io/Module_4/module4-app/media/ad-quick/seatsync-ad-quick.mp4
 All project files:         https://github.com/MiaDiPerna/MiaDiPerna.github.io/tree/main/Module_4/module4-app
-
-The app demo and the image on the web page use example data, not real sales.
 
 
 SUMMARY
 -------
-The problem: A sports team sells tickets on several online platforms at once, and no single place shows the combined total. The operations manager can't get a clear, current count of tickets sold. That leads to overselling, empty seats, and missed payouts.
+The problem: A sports team sells tickets on several online platforms at once (for an MLB team: its own website and app, SeatGeek, StubHub and other marketplaces), and no single place shows the combined total. The operations manager combines the numbers by hand in spreadsheets. That leads to overselling, empty seats, missed payouts, and hours of staff time.
 
-The solution: SeatSync, a phone app with five screens (Connect websites, Home, Game, Payouts, Invite staff). It shows one live total across every ticket website, takes sold seats off the other websites, sends a notification when a game reaches 10% of seats left, and flags any website payout that doesn't match its sales.
+The solution: SeatSync, a phone app with five screens (Your websites, Home, Game, Payouts, Invite staff). The manager types in each website's sales, and SeatSync shows one total and seats left for every game, warns at 10% of seats left, and flags any payout that doesn't match its sales. It works alongside the websites the team already uses, so the team doesn't have to switch ticketing systems or break a contract.
 
-The ad: A funny 45-second commercial. A flustered manager juggles three phones and a laptop, sells the same seats twice, then calmly runs everything from SeatSync. It closes on "SeatSync. One count. Every website." A 12-second loop of the hook, the app, and the closing line was cut from it for the web page or social media.
+The commercial: A funny 45-second ad. A flustered manager juggles three phones and a laptop, sells the same seats twice, then calmly types each website's count into SeatSync, sees the 10% warning, and catches a payout that doesn't match. It closes on "SeatSync. One count. Every website." The app scene was remade on Dec 1 to show what the real app does.
 
-Media made in Session 25 (all made with Claude Opus 5.5, rendered from HTML with Playwright and ffmpeg):
-- Quick version (prompt 1): Claude made most of the design decisions.
-- Full commercial (prompt 2): follows the ad script's scene table, square 1080x1080 at 60 fps, with Mixkit music and sound effects.
-- 12-second cut (prompt 3): hook, app, and closing line, kept on the music's beat; the last frame is the first frame so it loops.
-- Showreel (prompt 4): the class showreel prompt, sent unchanged.
+Every video was made with Claude, drawn as an HTML animation and recorded with Playwright and ffmpeg, with Mixkit music and sound effects.
 
 
 ======================================================================
-1. THE PROBLEM
+1. THE PROBLEM  (from problem.md)
 ======================================================================
 
+# The problem
 A sports team sells tickets on several online platforms at once, and no single place shows the combined total. The operations manager can't get a clear, current count of tickets sold.
-
-WHO HAS IT
-----------
+## Who has it
 The operations manager of a professional sports team, who is responsible for ticket sales. The missing count causes problems at every stage of the season:
-- Game week: deciding on promotions, staffing, and whether to release more seats.
-- Game day: last-minute online sales come in fast on several platforms before doors open.
-- After the game / end of month: matching each platform's payout to what it actually sold.
-- All season: regular sales reporting to team leadership.
+- **Game week:** deciding on promotions, staffing, and whether to release more seats.
+- **Game day:** last-minute online sales come in fast on several platforms before doors open.
+- **After the game / end of month:** matching each platform's payout to what it actually sold.
+- **All season:** regular sales reporting to team leadership.
 
-WHAT IT COSTS THEM
-------------------
+## What it costs them
 Mainly money, lost in three ways:
-- Overselling: the platforms together sell more tickets than there are seats, and the team pays for refunds, upgrades, or comps.
-- Empty seats: the team thinks a game is close to selling out, stops promoting it, and seats go unsold.
-- Missed revenue: sales aren't reconciled, so money that platforms owe the team is missed or delayed.
+- **Overselling:** the platforms together sell more tickets than there are seats, and the team pays for refunds, upgrades, or comps.
+- **Empty seats:** the team thinks a game is close to selling out, stops promoting it, and seats go unsold.
+- **Missed revenue:** sales aren't reconciled, so money that platforms owe the team is missed or delayed.
 
-TODO: Rough dollar figure per game or per season (research for evidence.md).
+It also costs **staff time**: combining numbers from separate systems by hand takes hours.
 
-HOW THEY HANDLE IT TODAY
-------------------------
+**Rough numbers** (details and sources in `evidence.md`):
+- **Empty seats:** one estimate puts the Kansas City Chiefs' loss at about **$2.16 million per home game** from unfilled seats. This counts all empty seats, not only those caused by bad counts.
+- **Overselling:** when the WNBA's Atlanta Dream sold some seats twice in 2024, it paid for refunds, free tickets, a meal, and a postgame on-court experience. No dollar total was published. A ticket-count error at the Savannah Bananas was estimated to cost up to **$7 million** in free tickets in the worst case.
+- **Staff time:** after automating, Maryland Athletics reported **90+ hours a year** saved on pricing alone, "hundreds" more hours on reports, and **$75,000–80,000 a year** in operating costs.
+- Still missing: a per-game dollar figure for overselling or missed payouts at a single team.
+
+## How they handle it today
 They pull sales data from each online platform into spreadsheets and combine it by hand.
 
-TODO: Names of the platforms (team website, Ticketmaster, resale sites, etc.).
-
-WHY THAT FALLS SHORT
---------------------
+The platforms differ by team and league. An MLB team, for example, can sell through its own website and app, SeatGeek (MLB's official resale marketplace), and StubHub and other authorized marketplaces, all at the same time. NFL teams use Ticketmaster, and the NFL is opening season-ticket resale to other marketplaces.
+## Why that falls short
 Each platform reports separately, so there isn't always one clear total. Combining the numbers by hand is slow, and the result is out of date as soon as it's finished. That opens the door to overselling and missed payouts.
-
-HOW THEY WOULD KNOW IT IS SOLVED
---------------------------------
-- Speed: the manager can see the total ticket count across all platforms in under a minute, without any spreadsheets.
-- Freshness: the count updates in real time (or within a few minutes), so no platform sells seats that have already sold elsewhere.
-- Revenue: every platform's payout is matched to its sales, with nothing missing at the end of the month.
+## How they would know it is solved
+- **Speed:** the manager can see the total ticket count across all platforms in under a minute, without any spreadsheets.
+- **Freshness:** the manager can bring the count up to date in a few minutes whenever it matters, such as game week and game day, so a game close to selling out is caught before the platforms oversell it.
+- **Revenue:** every platform's payout is matched to its sales, with nothing missing at the end of the month.
 
 ======================================================================
-2. EVIDENCE
+2. EVIDENCE  (from evidence.md)
 ======================================================================
 
-Research for the problem in problem.md: a sports team selling tickets on several online platforms can't get one clear, current count of sales.
+# Evidence
 
-About the sources: most sources describing this problem are companies that sell ticketing software, so they have a reason to make the problem sound big. Each finding is labeled with its source type. Every claim below was checked against its source page on 2026-11-10.
+Research for the problem in `problem.md`: a sports team selling tickets on several online platforms can't get one clear, current count of sales.
 
-DATA
-----
+**About the sources:** most sources describing this problem are companies that sell ticketing software or data services, so they have a reason to make the problem sound big. Each finding is labeled with its source type. Sources 1–11 were checked against their pages on 2026-11-10, and sources 12–30 on 2026-12-01.
 
-1. Ticket sellers list on several platforms
-- The NFL says that "rather than requiring season-ticket holders to list separately across different platforms to reach competing audiences," "eligible tickets can be listed once and distributed through multiple participating marketplaces." Ticketmaster currently has exclusive access to that resale inventory, and under the change "other authorized secondary marketplaces will gain access to season-ticket resale inventory from all 32 NFL teams." SeatGeek has reportedly agreed in principle to take part. News article. [1]
+## Data
 
-2. Reports from different systems disagree
-- Box-office reports can conflict: "different reports can easily contain different data," and "time must be spent reconciling figures and working out which data is accurate." Promoted content written by a ticketing software CEO. [2]
+### 1. Teams sell on several platforms at once
+- **MLB sells one team's seats through several marketplaces.** StubHub is MLB's "Official Direct Issuance Partner," which "will enable MLB to distribute primary ticket inventory through StubHub and other Authorized Ticket Marketplaces." *Company press release.* [12]
+- **SeatGeek is MLB's official resale marketplace,** having become "the Official Ticket Marketplace of MLB." [13] It replaced StubHub in a reported deal "worth an average of $20 million per season." *League press release and news article.* [14]
+- **A single team, several channels.** "The Cleveland Guardians and SeatGeek today announced a new partnership, making SeatGeek the Guardians' Official Ticket Marketplace." *League press release.* [15] The St. Louis Cardinals' page says SeatGeek is "seamlessly integrated" with "the MLB Ballpark app." *Team page.* [16] Together, these show an MLB team selling through its own app, SeatGeek, StubHub, and other authorized marketplaces at the same time.
+- **The NFL is moving the same way.** "Rather than requiring season-ticket holders to list separately across different platforms to reach competing audiences," "eligible tickets can be listed once and distributed through multiple participating marketplaces." Ticketmaster currently has exclusive access to that resale inventory, and under the change "other authorized secondary marketplaces will gain access to season-ticket resale inventory from all 32 NFL teams." *News article.* [1]
 
-3. Cost A: overselling
-- Listing on several platforms splits your inventory, and "each one needs to be updated whenever a sale is made." Otherwise, "overselling becomes a real risk." Vendor blog. [3]
-- Overselling "becomes a gate-day crisis and a refund program." Vendor blog. [4]
-- A double booking can bring "refunds, card disputes, and a bad review." Venue software blog, not about sports. [5]
+### 2. Systems don't connect, and reports disagree
+- **University of Minnesota Athletics:** its tools for "ticketing and transactional data … were loosely connected, and data was shared in only one direction." "Even answering simple questions, like how many tickets were sold and who received them, required hours of cross-platform data wrangling." *Vendor case study (AWS).* [17]
+- **University of Maryland Athletics:** "Like many collegiate athletics programs, UMD Athletics faced fragmented data systems, time-consuming manual processes, and delayed insights." *Vendor case study (AWS), co-written by a Maryland staff member.* [18]
+- **Ticketing industry:** venues "might use different vendors for ticketing, retail, CRM and marketing/fundraising, making data aggregation difficult" (Steven Sunshine, CEO of Ticketure). *Trade association page quoting vendor executives; not sports-specific.* [19]
+- Box-office reports can conflict: "different reports can easily contain different data," and "time must be spent reconciling figures and working out which data is accurate." *Promoted content written by a ticketing software CEO.* [2]
 
-4. Cost B: empty seats
-- Ticket Compare estimated the Kansas City Chiefs lost $2,164,542 per home game from "over 21,000 unfilled seats on average," at an average ticket price of "just a shade over $100." It analyzed "22 NFL teams that were unable to fill their stadiums," and "ten teams reported zero empty seats." Analysis by a ticket comparison company, method not published. [6]
+### 3. Cost A: overselling
+- **A real pro sports case.** In 2024 the WNBA's Atlanta Dream sold some seats twice: "some seats were duplicated, causing some patrons' tickets to be canceled." Affected fans got refunds, "standing room only tickets," "complimentary entry into the arena, along with a meal," "complimentary tickets to a future game," and "A postgame on-court experience." No dollar total or number of fans was given. *Local news.* [20]
+- **What a ticket-count error can cost.** The Savannah Bananas told about 41,000 more fans than they had tickets for, in a "'completely messed up' seat-lottery bungle." The Atlanta Journal-Constitution estimated "the make-good would cost the Bananas more than $7 million in revenue" if every affected fan claimed every free ticket. *News; a worst-case estimate, not the actual cost, and a lottery error rather than overselling.* [21]
+- Listing on several platforms splits your inventory, and "each one needs to be updated whenever a sale is made." Otherwise, "overselling becomes a real risk." *Vendor blog.* [3]
+- Overselling "becomes a gate-day crisis and a refund program." *Vendor blog.* [4]
+- A double booking can bring "refunds, card disputes, and a bad review." *Venue software blog, not about sports.* [5]
 
-5. Cost D: missed or mismatched payouts
-- Payouts are based on net sales, which subtract ticketing fees and taxes from total revenue, and "refunds and chargebacks can also affect the total amount sent." Eventbrite "holds 20% of your net sales in reserve," paid out with the final payout. Platform help docs. [7]
-- "A statement can show strong gross sales and a much smaller net payout," because of fees, refunds, chargebacks, and reserves. Vendor blog. [8]
-- Payment "errors come from manual data entry, duplicate transactions, mismatched records across separate tools." Vendor blog. [9]
+### 4. Cost B: empty seats
+- Ticket Compare estimated the Kansas City Chiefs lost **$2,164,542 per home game** from "over 21,000 unfilled seats on average," at an average ticket price of "just a shade over $100." It analyzed "22 NFL teams that were unable to fill their stadiums," and "ten teams reported zero empty seats." *Analysis by a ticket comparison company, method not published.* [6]
 
-COULD NOT VERIFY (REMOVED FROM DATA)
-------------------------------------
-These sources blocked access, so their claims were removed. Open them in a browser and add a claim back only if the page says it.
+### 5. Cost C: missed or mismatched payouts
+- Payouts are based on net sales, which subtract ticketing fees and taxes from total revenue, and "refunds and chargebacks can also affect the total amount sent." Eventbrite "holds 20% of your net sales in reserve," paid out with the final payout. *Platform help docs.* [7]
+- "A statement can show strong gross sales and a much smaller net payout," because of fees, refunds, chargebacks, and reserves. *Vendor blog.* [8]
+- Payment "errors come from manual data entry, duplicate transactions, mismatched records across separate tools." *Vendor blog.* [9]
+- A seller waited "over 2 months for ticket resale site to pay out $18,000 for sold Taylor Swift tickets" (StubHub). *Consumer news; one individual seller, not a team.* [22]
+
+### 6. Cost D: staff time
+- **Maryland Athletics:** "pricing decisions relied on manual weekly checks." After automating, it reports "90+ hours saved annually from automated pricing processes alone, and hundreds of additional hours recovered from eliminating manual report processing," plus "$75-80K in annual operating expense savings." *Vendor case study (AWS); self-reported figures.* [18]
+- **Finance teams generally:** "At least three-quarters (75%) of finance teams dedicate a minimum of five to six hours each week" to recreating financial reports, "equating to up to 24 hours a month," and "93% of finance teams use multiple software tools." Survey of "500 finance professionals in Europe and North America." *Vendor survey; about report-building, not ticketing.* [23]
+
+### 7. It reaches smaller teams too
+- **College:** Minnesota and Maryland (section 2). "Every ticket sold to a University of Minnesota athletic event changes hands an average of three times." [17]
+- **High school:** "Ticketing data lives in one place," and "the result is manual reporting, disconnected insights, or decisions made without the full picture." *Vendor blog.* [24]
+
+### 8. Reconciling ticket sales is a written part of the job
+Job postings show, in employers' own words, that ticket staff reconcile sales, produce sales reports, work with third-party ticket platforms, and use Excel. *Job postings. The wording was captured through a page-summary tool on 2026-12-01; open each link to check the exact words before quoting them elsewhere. Postings expire.*
+- **The A's (MLB), Director, Ticket Operations:** "Conduct end-of-event financial audits, including credit card reconciliations and daily sales reporting"; "Maximize the utility of the MLB Ballpark App, CRM, and third-party vendor platforms"; "manage secondary market relationships"; requires "Demonstrated experience managing ticketing revenue reconciliation" and "strong working knowledge of Excel." [27]
+- **Monumental Sports & Entertainment (Washington Capitals, NHL), Senior Director, Ticket Operations:** "Reconcile ticket sales revenue for the Washington Capitals"; "Work directly with Accounting department on settlements for all home games throughout the season"; "Collaborate with third-party vendors." [28]
+- **La Salle University (college), Manager, Athletic Ticket Sales and Operations:** "daily reconciliation of ticket sales, event audits, and reporting"; "Coordinate with third-party ticket vendors, including group ticket platforms." [29]
+- **Villanova University (college), Assistant Athletics Director for Ticket Operations:** "Coordinate with the Business Office to reconcile Ticket Office financials"; "Run reports including … daily/weekly fiscal year reports"; "Coordinate with third party ticket vendors." [30]
+
+**What this shows, and what it doesn't:** reconciling sales and coordinating with outside ticket platforms is a routine, written duty at pro and college teams. None of these postings says the work exists *because* sales are spread across several websites with no combined total, or mentions double-sold seats. That link is my inference, not something they state.
+
+## Could not verify (removed from Data)
+These sources blocked access or couldn't be opened, so their claims aren't used. Open them in a browser and add a claim back only if the page says it.
 - Orion Innovation league case study (claimed: ticket data spread across systems limited visibility, and finance couldn't reconcile payments): https://www.orioninnovation.com/insights/case-studies/bringing-control-and-visibility-to-league-wide-ticket-operations/
 - TouchNet college athletics blog (claimed: separate systems for ticketing, point-of-sale, and access force manual reconciliation): https://www.touchnet.com/trends/blog/2025/05/27/rethinking-commerce-and-access-in-college-athletics
 - ScienceDirect study (claimed: NFL teams could sell about 20,000 more seats per game): https://www.sciencedirect.com/science/article/abs/pii/S1441352312000435
 - ResearchGate MLB resale study (claimed: resellers cut prices sharply on game day): https://www.researchgate.net/publication/368935878_Does_time_matter_How_major_league_baseball_secondary_market_sellers_make_ticket_pricing_decisions
+- Mastercard/Javelin research (claimed: a chargeback costs a merchant about $128 in fees and internal costs). Every Mastercard page was blocked.
+- SportsBusiness Journal, March 30, 2022 (claimed: NFL teams leaving Ticketmaster face "a significant penalty"). The site couldn't be opened.
+- Tickets.com case study on the San Jose Giants (minor league). The page returned an error.
 
-GAPS (NO GOOD EVIDENCE FOUND)
------------------------------
-- TODO: How common the problem is. The survey [11] had only 2 responses, and neither respondent has done the job. Still need answers from people who work in team ticketing or operations.
-- TODO: Systems that don't connect at sports teams. The only sports-specific sources on this couldn't be verified (see above).
-- TODO: Dollar cost of overselling. No figure. Sources describe the results (refunds, card disputes) but don't price them.
-- TODO: Dollar cost of missed payouts. No figure. Sources explain how money goes missing, not how much.
-- TODO: Time spent reconciling by hand. No reliable number found.
-- TODO: Empty seats caused by bad counts. The Chiefs figure counts all empty seats. Nothing links empty seats to unclear sales counts specifically.
-- TODO: Smaller teams. The sports evidence is about the NFL. Nothing found on college, minor-league, or club teams.
+## Gaps (still no good evidence)
+- TODO: **How common the problem is.** No survey of team ticketing or operations staff was found, and my own survey [11] had only 2 responses from people who haven't done the job. See "How I'd test this next" below for how I'd close this gap.
+- TODO: **A team-level dollar figure for overselling or missed payouts.** The Atlanta Dream case [20] shows what overselling costs (refunds, comps, make-goods) but gives no total. Payout sources explain how money goes missing, not how much a team loses.
+- TODO: **Weekly hours spent reconciling ticket sales.** Minnesota says "hours" [17] and Maryland gives yearly totals [18], but there's no weekly figure for ticket reconciliation specifically.
+- TODO: **Empty seats caused by bad counts.** The Chiefs figure [6] counts all empty seats. Nothing links empty seats to unclear sales counts specifically.
+- TODO: **Minor-league and club teams.** College and high school evidence was found; nothing reliable for minor-league or club teams.
 
-USER RESEARCH
--------------
+## User research
 
-Survey results
-A 5-question Google Forms survey (questions in survey.md) got 2 responses. Neither respondent has done this job. They don't work in team ticket sales or operations, so their answers are guesses, not reports of what actually happened. With only 2 people, the results also can't show how common anything is. Treat them as weak evidence. They don't confirm or rule out any part of the problem. Survey responses. [11]
+### Survey results
+A 5-question Google Forms survey (questions in `survey.md`) got **2 responses**. **Neither respondent has done this job.** They don't work in team ticket sales or operations, so their answers are guesses, not reports of what actually happened. With only 2 people, the results also can't show how common anything is. Treat them as weak evidence. They don't confirm or rule out any part of the problem. *Survey responses.* [11]
 
-- 1. Do you sell on more than one website, and is it hard to know your total sales?
-    Answers (out of 2): Yes: 1 · Sometimes: 1 · No: 0
-- 2. How often do you have a problem knowing your sales?
-    Answers (out of 2): Every game: 0 · A few times a season: 1 · Rarely or never: 1
-- 3. What does it cost you when it happens? (check all that apply)
-    Answers (out of 2): Sold more tickets than seats: 1 · Empty seats we didn't expect: 1 · A website paid less than expected: 0 · Takes a lot of staff time: 0 · None of these: 0
-- 4. How do you add up your total sales today?
-    Answers (out of 2): A spreadsheet: 2 · Check each website one by one: 0 · Other: 0
-- 5. Anything else you'd like to share? (optional)
-    Answers (out of 2): 1 answer: "No"
+| Question | Answers (out of 2) |
+|---|---|
+| 1. Do you sell on more than one website, and is it hard to know your total sales? | Yes: 1 · Sometimes: 1 · No: 0 |
+| 2. How often do you have a problem knowing your sales? | Every game: 0 · A few times a season: 1 · Rarely or never: 1 |
+| 3. What does it cost you when it happens? (check all that apply) | Sold more tickets than seats: 1 · Empty seats we didn't expect: 1 · A website paid less than expected: 0 · Takes a lot of staff time: 0 · None of these: 0 |
+| 4. How do you add up your total sales today? | A spreadsheet: 2 · Check each website one by one: 0 · Other: 0 |
+| 5. Anything else you'd like to share? (optional) | 1 answer: "No" |
 
-What the respondents guessed:
+**What the respondents guessed:**
 - Both guessed that knowing the total sales is at least sometimes hard (Q1).
 - Neither guessed it happens every game. One guessed a few times a season, and one guessed rarely or never (Q2).
 - One picked overselling, and one picked unexpected empty seats (Q3). The summary doesn't show whether those came from the same person or from different people.
@@ -144,18 +162,42 @@ What the respondents guessed:
 - Both picked a spreadsheet as the way to add up sales (Q4).
 - No quotes or dollar figures were given.
 
-TODO: Survey or interview 2 or 3 people who actually work in ticket sales or operations for a team. Their answers would replace these guesses.
+### What fills the gap for now
+This project doesn't include answers from people who do the job. The closest substitutes are the two college case studies, where athletics departments describe their own situation:
+- **Minnesota** says its ticketing tools were "loosely connected," and that simply knowing "how many tickets were sold and who received them, required hours of cross-platform data wrangling." [17]
+- **Maryland** describes "fragmented data systems, time-consuming manual processes, and delayed insights," and "manual weekly checks." [18]
 
-EXISTING ALTERNATIVES
----------------------
-- Spreadsheets: what the manager in problem.md uses today, by pulling data from each platform and combining it by hand.
-- Shared-inventory ticketing platforms: Fever says "multi-channel selling allows different ticketing providers to operate from a single shared inventory." Vendor claim. [10]
-- League-wide resale systems: the NFL's model lets a ticket be "listed once and distributed through multiple participating marketplaces." [1]
-- TODO: Where these fall short for the manager in problem.md, for example cost, or teams being locked into one vendor's contract.
+- **Job postings** from the A's (MLB), the Washington Capitals (NHL), La Salle and Villanova list reconciling ticket sales and working with third-party ticket platforms as part of the job (section 8). [27–30]
 
-SOURCES
--------
-1. TicketNews, "Ticketmaster Keeps Top NFL Resale Role as League Expands Access for Competitors" (Oct 2026): https://www.ticketnews.com/2026/10/ticketmaster-nfl-resale-competitors-access/
+The case studies were published by AWS, a company selling the fix, so they likely make the problem sound as big as possible. The job postings are employers' own words, but they describe the task, not how painful it is. They match the problem in `problem.md`, but they come from college programs, not pro teams, and they don't say how often it happens.
+
+### How I'd test this next
+If SeatSync went further, the next step would be to check the problem with the people who have it, before building anything more.
+
+- **Who:** ticket operations and box office staff at pro teams, plus a few at minor-league and college teams to see whether smaller teams have the problem too.
+- **How many:** at least 5 short interviews (15 minutes each) and 20 survey answers. Five interviews is enough to hear the same story repeat; 20 survey answers starts to show how common it is.
+- **What to ask:** the 5 questions in `survey.md`, plus:
+  - "Walk me through the last time you added up sales for one game. What did you open, and how long did it take?"
+  - "When was the last time you oversold a seat or found a payout that was wrong? What did it cost?"
+  - "Does your main ticketing company already show sales from the other websites? If so, what's missing?"
+- **What would prove me wrong:**
+  - Most teams sell through only one company that already shows the combined total.
+  - Oversells and wrong payouts almost never happen, or cost very little.
+  - The finance department already reconciles payouts automatically.
+  - Staff wouldn't type numbers in by hand, even if it saved time.
+- **What would prove me right:** most people describe the spreadsheet routine in `problem.md` on their own, before I suggest it, and can name a recent oversell or a payout they had to chase.
+- **What I'd change based on the answers:** if typing numbers in is a deal-breaker, look at whether any ticket websites let outside apps read sales data. If the problem is mostly payouts, make Payouts the main screen.
+
+## Existing alternatives, and where they fall short
+- **Spreadsheets:** what the manager in `problem.md` uses today, by pulling data from each platform and combining it by hand. Slow, and out of date as soon as they're finished (sections 2 and 6).
+- **Shared-inventory ticketing platforms:** Fever says "multi-channel selling allows different ticketing providers to operate from a single shared inventory." *Vendor claim.* [10] **Falls short:** these mean switching the team's whole ticketing system, often under a long exclusive contract. FC Barcelona named Fever its "EXCLUSIVE TICKETING PROVIDER FOR THE CLUB'S FACILITIES" "for the next five seasons, until 30 June 2030." *Vendor press release.* [25] No price information was found.
+- **League-wide resale systems:** the NFL's model lets a ticket be "listed once and distributed through multiple participating marketplaces." [1] **Falls short:** it covers season-ticket resale only, "Ticketmaster will remain the NFL's exclusive top-tier, or 'platinum,' secondary ticketing partner," "the NFL has not detailed how transaction fees will work across participating marketplaces," and "the league has not announced a specific date for the new distribution system to become operational." *News article.* [1]
+- **Exclusive contracts in general:** the U.S. Justice Department's antitrust suit alleges Ticketmaster threatened "to pull future events if venues opt not to use Ticketmaster exclusively." *News about allegations, not findings; about concert venues, not sports teams.* [26]
+
+**Where SeatSync fits:** it works alongside whatever websites the team already uses, so it doesn't require switching systems or breaking a contract. The trade-off is that the manager types the numbers in (see `solution.md`).
+
+## Sources
+1. TicketNews (Dave Clark), "Ticketmaster Keeps Top NFL Resale Role as League Expands Access for Competitors" (Oct 2026): https://www.ticketnews.com/2026/10/ticketmaster-nfl-resale-competitors-access/
 2. The Stage, "When ticket sales grow, spreadsheets become a liability" (promoted content, Oct 2026): https://www.thestage.co.uk/promoted-content/when-ticket-sales-grow-spreadsheets-become-a-liability-ticketcrm
 3. Evey Events, "Can You List Tickets on Multiple Sites": https://www2.eveyevents.com/blog/can-you-list-tickets-on-multiple-sites/
 4. Webook, "What Breaks in a High-Demand Ticket On-Sale": https://webook.com/business/en/blog/high-demand-ticket-onsale-failures
@@ -165,200 +207,231 @@ SOURCES
 8. TickPick, "When Do Ticketing Platforms Pay Organizers? Payouts Compared": https://www.tickpick.com/blog/organizer/ticketing-platform-payout-schedules
 9. SquadUp, "Common payment challenges in live event operations": https://blog.squadup.com/common-payment-challenges-in-live-event-operations-and-how-to-fix-them
 10. Fever, "All-in-One Sports Ticketing Software for Clubs & Stadiums": https://business.feverup.com/industries/sports-ticketing-software/
-11. "Ticket Sales Counts" survey (Google Forms, responses as of Nov 12, 2026; 2 responses, neither from someone who has done the job). Questions in survey.md.
+11. "Ticket Sales Counts" survey (Google Forms, responses as of Nov 12, 2026; 2 responses, neither from someone who has done the job). Questions in `survey.md`.
+12. StubHub Newsroom, "Major League Baseball and StubHub Announce Direct Issuance Technology Partnership" (Sep 4, 2025): https://newsroom.stubhub.com/?p=735
+13. MLB.com, "Major League Baseball Chooses SeatGeek as the League's Official Ticket Marketplace" (Feb 27, 2023): https://www.mlb.com/press-release/release-mlb-teams-with-seatgeek-02-27-23
+14. Front Office Sports (Owen Poindexter), article on SeatGeek replacing StubHub as MLB's resale partner (Feb 27, 2023): https://frontofficesports.com/article/seatgeek-takes-stubhubs-spot-in-100m-deal-with-mlb/
+15. MLB.com, Cleveland Guardians press release on SeatGeek as the team's Official Ticket Marketplace (Mar 20, 2025): https://www.mlb.com/press-release/press-release-cleveland-guardians-team-up-with-seatgeek-as-official-ticket-marketplace-partner
+16. St. Louis Cardinals, "SeatGeek" tickets page: https://www.mlb.com/cardinals/tickets/seatgeek
+17. AWS Public Sector Blog (Travis Cameron and Joe Mulford), "How the University of Minnesota Athletics built a unified data layer to drive fan engagement with AWS" (Jun 27, 2025): https://aws.amazon.com/blogs/publicsector/how-the-university-of-minnesota-athletics-built-a-unified-data-layer-to-drive-fan-engagement-with-aws/
+18. AWS Public Sector Blog (Kaitlin Darby, Greg Grieff, John Tieso), "University of Maryland Athletics Transforms Fan Experience with AWS" (May 4, 2026): https://aws.amazon.com/blogs/publicsector/university-of-maryland-athletics-transforms-fan-experience-with-aws-a-data-driven-success-story/
+19. INTIX (International Ticketing Association), "2026 Ticketing Trends – Part 3" (no date shown): https://intix.org/news/11523682
+20. 11Alive (Dajhea Jones), article on the Atlanta Dream's refunds and compensation after a ticketing error (May 31, 2024): https://11alive.com/article/sports/wnba/atlanta-dream/atlanta-dream-issues-refunds-compensation-ticketing-error/85-51571b1d-6a9a-4c33-8f04-ca075b28f527
+21. Atlanta Journal-Constitution (Adam Van Brimmer), article on the Savannah Bananas' free-ticket make-good (Feb 7, 2025): https://www.ajc.com/sports/a-7-million-mistake-savannah-bananas-offer-free-tickets-after-snafu/24ATIP7XVZDOXHGXBDNFG7OQYM
+22. CTV News (Pat Foran), article: "Toronto student had to wait over 2 months for ticket resale site to pay out $18,000 for sold Taylor Swift tickets" (Feb 13, 2025): https://www.ctvnews.ca/toronto/consumer-alert/article/toronto-student-had-to-wait-over-2-months-for-ticket-resale-site-to-pay-out-18000-for-sold-taylor-swift-tickets/
+23. insightsoftware, 2024 Finance Team Trends Report press release (Sep 10, 2024): https://www.insightsoftware.com/blog/insightsoftware-unveils-2024-finance-team-trends-report-organizations-navigating-ai-skill-shortages-data-integration-and-esg-reporting-in-an-evolving-industry/
+24. PlayOn, "The True Cost of a Fragmented High School Athletics Tech Stack" (Feb 4, 2026): https://blog.playonsports.com/the-true-cost-of-a-fragmented-athletics-tech-stack
+25. Fever Newsroom, press release on FC Barcelona naming Fever its exclusive ticketing provider (Aug 1, 2024): https://newsroom.feverup.com/en-US/240068-fc-barcelona-join-forces-with-fever-as-exclusive-ticketing-provider-at-the-club-s-facilities
+26. CBS News (Robert Legare and Aimee Picchi), article on the Justice Department's antitrust suit against Live Nation and Ticketmaster (May 23, 2024): https://www.cbsnews.com/news/ticketmaster-livenation-antitrust-action-justice-department
+27. The A's (MLB), "Director, Ticket Operations," job posting on JobsInSports (posted/updated 06/05/26): https://www.jobsinsports.com/content/jobs/index.cfm?jobId=453419891
+28. Monumental Sports & Entertainment, "Senior Director, Ticket Operations," job posting on SportsTechJobs (about Oct 2026): https://sportstechjobs.com/senior-director-ticket-operations-monumental-sports-and-entertainment/6abf2c8532b147c4375e3262
+29. La Salle University, "Manager, Athletic Ticket Sales and Operations," job posting (applications 11/11/2026–12/07/2026): https://lasalle.peopleadmin.com/postings/6475
+30. Villanova University, "Assistant Athletics Director for Ticket Operations," job posting #20260432S (posted 09/11/2026): https://jobs.villanova.edu/postings/36820
 
 ======================================================================
-3. SURVEY
+3. SURVEY  (from survey.md)
 ======================================================================
+
+# Survey: Ticket Sales Counts
 
 Copy these five questions into Microsoft Forms or Google Forms.
 
-THE QUESTIONS
--------------
+## The questions
 
-1. Do you sell tickets on more than one website (for example, your team site and Ticketmaster), and is it hard to know your total sales?
+**1. Do you sell tickets on more than one website (for example, your team site and Ticketmaster), and is it hard to know your total sales?**
 - Yes
 - Sometimes
 - No
 
-2. How often does this happen?
+**2. How often does this happen?**
 - Every game
 - A few times a season
 - Rarely or never
 
-3. What does it cost you when it happens? (Check all that apply)
+**3. What does it cost you when it happens? (Check all that apply)**
 - We sold more tickets than seats
 - We had empty seats we didn't expect
 - A website paid us less than we expected
 - It takes a lot of staff time
 - None of these
 
-4. How do you add up your total sales today?
+**4. How do you add up your total sales today?**
 - A spreadsheet
 - I check each website one by one
 - A tool does it for me
 - Other: ______
 
-5. Anything else you'd like to share? (Optional)
+**5. Anything else you'd like to share? (Optional)**
 - Short answer box
 
-MESSAGE TO SEND WITH THE LINK
------------------------------
+---
+
+## Message to send with the link
 
 Hi [NAME],
 
-I'm doing a class project on ticket sales for sports teams. Could you take a 2-minute, 5-question survey? If possible, please answer by Thursday, November 12.
+I'm doing a class project on ticket sales for sports teams. Could you take a 2-minute, 5-question survey? If possible, please answer by **Thursday, November 12**.
+
+[FORM LINK]
 
 Thank you!
+[YOUR NAME]
 
 ======================================================================
-4. THE SOLUTION
+4. THE SOLUTION  (from solution.md)
 ======================================================================
 
-Based on the interviews from 2026-11-10. The survey answers came in on Nov 12 (2 responses, see evidence.md). They didn't change this plan, because neither respondent has done the job, so their answers were guesses. Revisit the plan if someone who works in team ticketing or operations answers.
+# The solution
 
-IN ONE SENTENCE
----------------
-SeatSync is a phone app for the operations manager of a professional sports team. It connects every website the team sells tickets on, shows one live total, stops overselling, and checks that each website pays what it owes.
+> Based on the interviews from 2026-11-10. The survey answers came in on Nov 12 (2 responses, see `evidence.md`). They didn't change this plan, because neither respondent has done the job, so their answers were guesses. Revisit the plan if someone who works in team ticketing or operations answers.
 
-WHAT SOMEONE DOES WITH IT
--------------------------
+## In one sentence
+**SeatSync** is a phone app for the operations manager of a professional sports team. The manager types in ticket sales from every website the team sells on, and SeatSync shows one total, warns when a game is close to selling out, and checks that each website pays what it owes.
 
-First time only:
+## What someone does with it
+
+**First time only:**
 1. Open SeatSync.
-2. Log in to each ticket website once to connect it.
-3. The manager invites staff by email. Each staff member gets their own login and sees the same screens as the manager.
+2. Type in the name of each website the team sells tickets on.
+3. The manager invites staff by email. SeatSync opens the manager's email app with an invite and a link to SeatSync already written.
 
-Checking sales:
+**Checking sales:**
 1. Open SeatSync. Home shows each game with tickets sold and seats left across all websites.
-2. Tap a game to see how many tickets each website sold.
-3. Whenever a seat sells on one website, SeatSync removes it from the others.
-4. When a game reaches 10% of seats left, SeatSync sends a phone notification.
+2. Tap "Add game" to add a game: its name, date, and total seats.
+3. Tap a game, type in how many tickets each website sold, and tap Save.
+4. When a game reaches 10% of seats left, SeatSync shows a warning on Home and on the Game screen. The manager then takes the remaining seats off each website by hand.
 
-Checking payouts:
+**Checking payouts:**
 1. Open Payouts.
-2. Each website shows "Matches" or "Flagged."
-3. Tap a flagged website to see what it sold, what it paid, and the difference.
+2. For each website, type in what it sold and what it paid.
+3. Each website shows "Matches" or "Flagged."
+4. Tap a flagged website to see what it sold, what it paid, and the difference.
 
-THE SCREENS
------------
+## The screens
 
-1. Connect websites (first time only)
-- Shows: the list of ticket websites.
-- Tap a website: opens its login, which connects it to SeatSync.
+**1. Your websites** (first time, or from "Edit websites" on Home)
+- **Shows:** the list of websites the team sells tickets on.
+- **Type a name and tap Add:** adds a website.
+- **Tap Remove:** removes a website and its numbers.
 
-2. Home
-- Shows: each game, with tickets sold and seats left across all websites.
-- Tap a game: opens the Game screen.
-- Tap Payouts: opens the Payouts screen.
-- Tap Invite staff: opens the Invite staff screen.
+**2. Home**
+- **Shows:** each game, with tickets sold and seats left across all websites.
+- **Shows:** a warning for any game with 10% of seats or fewer left.
+- **Tap Add game:** type the game's name, date, and total seats.
+- **Tap a game:** opens the Game screen.
+- **Tap Payouts:** opens the Payouts screen.
+- **Tap Invite staff:** opens the Invite staff screen.
 
-3. Game
-- Shows: total sold and seats left, then how many tickets each website sold.
-- Tap back: returns to Home.
+**3. Game**
+- **Shows:** total sold and seats left, then a box for how many tickets each website sold.
+- **Type the numbers and tap Save:** updates the total.
+- **Tap Delete this game:** removes the game.
+- **Tap back:** returns to Home.
 
-4. Payouts
-- Shows: each website's sales, its payout, and "Matches" or "Flagged."
-- Tap a flagged website: shows what it sold, what it paid, and the difference.
+**4. Payouts**
+- **Shows:** each website's sales, its payout, and "Matches" or "Flagged."
+- **Tap a website that isn't entered yet, or Edit amounts:** type what it sold and what it paid.
+- **Tap a flagged website:** shows what it sold, what it paid, and the difference.
 
-5. Invite staff
-- Shows: the staff who have been invited.
-- Tap "Invite": type a staff member's email, and SeatSync sends them their own login.
+**5. Invite staff**
+- **Shows:** the staff who have been invited.
+- **Tap "Invite":** type a staff member's email, and SeatSync opens the email app with the invite written.
 
-There are only these five screens. Staff see the same screens as the manager.
+There are only these five screens. Everything is saved on the phone or computer it was typed into.
 
-WHAT IT DOES NOT DO
--------------------
-SeatSync does only the four things in the one-sentence description. It does not:
+## What it does not do
+SeatSync does only the things in the one-sentence description. It does not:
+- log in to or connect to ticket websites (the manager types the numbers in)
+- take sold seats off other websites (the manager does this by hand)
+- send phone notifications or emails by itself
+- give staff their own login, or share numbers between phones
 - sell tickets
 - set or change ticket prices
 - count box office or walk-up sales (online websites only)
 - scan tickets at the gate
 - contact fans or do marketing
 - make charts, reports, or predictions
-- send any alert other than the 10% seats-left notification
+- show any warning other than the 10% seats-left warning
 - support more than one team
 - replace the team's ticketing system
 
 Anything not listed in "The screens" is not part of SeatSync.
 
-WHERE THE INFORMATION COMES FROM
---------------------------------
+## Where the information comes from
 
-What the manager types in (once): their login for each ticket website, and the email of each staff member to invite.
+**What the manager types in:** the name of each ticket website, each game's name, date, and total seats, how many tickets each website sold per game, what each website sold and paid, and the email of each staff member to invite.
 
-What the app gets from the websites: ticket sales, seats per game, and payouts.
+**What the app works out:** the combined total, seats left, when a game hits 10% of seats left, and which payouts don't match their sales.
 
-What the app works out: the combined total, when a game hits 10% of seats left, and which payouts don't match their sales.
+---
 
-NOTES KEPT FROM EARLIER DRAFTS (NOT PART OF THE TEMPLATE)
----------------------------------------------------------
-- Pricing: yearly subscription per team. TODO: Price per year.
-- Why not an all-in-one system like Fever: no switching websites, cheaper, and a simple phone app built for the manager.
-- Risk: SeatSync only works if ticket websites let outside apps read sales data. Automatic seat removal also needs permission to change listings.
-- Risk: pro teams often have big ticketing contracts already. Ticketmaster currently has exclusive access to NFL season-ticket resale (see evidence.md), which could limit which websites SeatSync can connect to.
+## Notes kept from earlier drafts (not part of the template)
+- **Pricing:** yearly subscription per team. TODO: Price per year.
+- **Why not an all-in-one system like Fever:** no switching websites, cheaper, and a simple phone app built for the manager.
+- **Risk:** connecting to ticket websites automatically (instead of typing numbers in) would need those websites to let outside apps read sales data. Automatic seat removal would also need permission to change listings. Because of this, the working version (Nov 17) has the manager type the numbers in.
+- **Risk:** pro teams often have big ticketing contracts already. Ticketmaster currently has exclusive access to NFL season-ticket resale (see `evidence.md`), which could limit which websites SeatSync can connect to.
 
 ======================================================================
-5. WEB PAGE
+5. WEB PAGE  (from web-page.md)
 ======================================================================
 
-HEADLINE
---------
-One live ticket count, from every website you sell on.
+# Web page
 
-SUBHEAD
--------
+## Headline
+One ticket count, from every website you sell on.
+
+## Subhead
 SeatSync is a phone app for sports operations managers. It adds up ticket sales from every website, so you always know how many seats are left.
 
-THE PROBLEM, IN THE USER'S WORDS
---------------------------------
+## The problem, in the user's words
 "We sell tickets on a few different websites, and none of them talk to each other. To get a real total, I'm copying numbers into a spreadsheet, and by the time I'm done it's already out of date. That's how we end up overselling a game, or pulling promotions for a game that wasn't really sold out. And at the end of the month, I'm still trying to figure out whether every site paid us what it owed."
 
-HOW THE APP HELPS
------------------
-- One live total: see tickets sold and seats left for every game, across every website, on one screen.
-- No overselling: when a seat sells on one website, SeatSync takes it off the others, and it warns you when only 10% of seats are left.
-- No missed payouts: SeatSync checks each website's payout against its sales and flags any that don't match.
+## How the app helps
+- **One total:** see tickets sold and seats left for every game, across every website, on one screen.
+- **No overselling:** SeatSync warns you when a game has 10% of seats or fewer left, so you can take the last seats off each website before you oversell.
+- **No missed payouts:** SeatSync checks each website's payout against its sales and flags any that don't match.
 
-WHAT TO DO NEXT
----------------
-Try SeatSync. One button: Open SeatSync, which takes the reader to the app.
+## What to do next
+Try SeatSync. One button: **Open SeatSync**, which takes the reader to the app.
 
-LOOK AND FEEL
--------------
-- Colors: navy and white.
-- Tone: calm and plain. It explains, it doesn't sell. No hype words and no made-up numbers.
-- Image: the SeatSync Home screen on a phone, showing games with tickets sold and seats left.
+## Look and feel
+- **Colors:** navy and white.
+- **Tone:** calm and plain. It explains, it doesn't sell. No hype words and no made-up numbers.
+- **Image:** the real SeatSync app inside a phone frame, so visitors can try it on the page.
+
+## Added on Dec 1: everything on one page
+So the app, the videos and the business case can be seen together, the page now has these sections, in order:
+1. **Top:** headline, subhead, **Open SeatSync**, and the real app in a phone frame.
+2. **The commercial:** the 45-second ad (`media/ad/seatsync-ad.mp4`), featured.
+3. **The problem:** the quote above.
+4. **Who has the problem, and what it costs:** short versions of `problem.md` and `evidence.md`: that teams sell on several websites, the costs (overselling, empty seats, staff time) with sources, and why existing options fall short. A fold-out list of the sources used. (The limits of the evidence are kept in `evidence.md`, not on the public page.)
+5. **How SeatSync helps:** the three points above.
+6. **More videos:** the 20-second app recording, the 12-second cut, and the showreel. The early "quick version" draft isn't on the page because it shows features the app doesn't have.
+7. **Footer:** "SeatSync · Made by Mia DiPerna for MGMT 342."
+
+A small menu at the top links to the commercial, the problem, how it helps, and the videos.
 
 ======================================================================
-6. AD SCRIPT
+6. AD SCRIPT  (from ad-script.md)
 ======================================================================
 
-LENGTH
-------
+# Ad script
+
+## Length
 45 seconds.
 
-THE SCENES
-----------
-- Seconds 0–5
-    On screen: [THE HOOK] An operations manager in a team polo stands in a stadium hallway, holding three phones and a laptop. Each screen shows a different ticket website. One phone slips and falls.
-    Voice or text: Manager, flustered: "How many tickets did we sell?"
-    Sound: All the phones buzzing at once. A cartoon "boing" as the phone drops.
-- Seconds 5–15
-    On screen: [THE PROBLEM MOMENT] At a desk covered in sticky notes, the manager copies numbers into a giant spreadsheet. A coworker leans in the door.
-    Voice or text: Coworker: "Hey… we sold the same seats twice." The manager slowly puts their head on the desk. Text on screen: "Sound familiar?"
-    Sound: Fast keyboard clacking that stops suddenly. A sad trombone "wah-wah."
-- Seconds 15–35
-    On screen: [THE APP SOLVING IT] The manager, now calm, holds one phone showing the SeatSync Home screen: each game with tickets sold and seats left. Three quick moments: (1) a seat sells on one website and disappears from the others, (2) a notification: "10% of seats left," (3) the Payouts screen with one website marked "Flagged."
-    Voice or text: Voiceover: "SeatSync puts every ticket website in one live count. It takes sold seats off the other sites, warns you when seats run low, and flags any payout that doesn't match."
-    Sound: Light, upbeat music starts. A soft "ding" for each of the three moments.
-- Seconds 35–45
-    On screen: [THE CLOSING LINE] The manager leans back with one phone, smiling. The other phones sit in a drawer labeled "Retired." The SeatSync name appears in navy on white.
-    Voice or text: Voiceover: "SeatSync. One count. Every website." Text on screen: "SeatSync"
-    Sound: Music ends on a bright final note.
+## The scenes
+| Seconds | On screen | Voice or text | Sound |
+|---|---|---|---|
+| 0–5 | **[THE HOOK]** An operations manager in a team polo stands in a stadium hallway, holding three phones and a laptop. Each screen shows a different ticket website. One phone slips and falls. | Manager, flustered: "How many tickets did we sell?" | All the phones buzzing at once. A cartoon "boing" as the phone drops. |
+| 5–15 | **[THE PROBLEM MOMENT]** At a desk covered in sticky notes, the manager copies numbers into a giant spreadsheet. A coworker leans in the door. | Coworker: "Hey… we sold the same seats twice." The manager slowly puts their head on the desk. Text on screen: "Sound familiar?" | Fast keyboard clacking that stops suddenly. A sad trombone "wah-wah." |
+| 15–35 | **[THE APP SOLVING IT]** The manager, now calm, holds one phone showing the SeatSync Home screen: each game with tickets sold and seats left. Three quick moments: (1) beside the phone, each ticket website shows its own count; the manager types each one into the game's screen and taps Save, and the total jumps to 10,800, (2) back on Home, the game shows "10% left" and a warning appears, (3) the Payouts screen with one website marked "Flagged" and the difference shown. | On-screen captions (no voiceover): "Every website. One count." "Type in each website. Get one total." "Warns at 10% of seats left." "Payout doesn't match? Flagged." | Light, upbeat music starts. A tap sound for each tap, and a soft "ding" for each of the three moments. |
+| 35–45 | **[THE CLOSING LINE]** The manager leans back with one phone, smiling. The other phones sit in a drawer labeled "Retired." The SeatSync name appears in navy on white. | Text on screen: "SeatSync," then "One count. Every website." | Music ends on a bright final note. |
 
-TONE
-----
+## Tone
 Funny.
 
 I picked the funny hook because ticket counts and spreadsheets are a dry topic, and humor makes a boring problem fun to watch.
+
+## Change on Dec 1
+The first version of the app scene (Nov 12) showed seats disappearing from the other websites by themselves and a phone notification. On Nov 17 the app changed: connecting to ticket websites would need their permission to read and change sales data, so in the working version the manager types the numbers in and takes seats off by hand (see `solution.md`). The app scene was remade so the commercial shows what the real app does.

@@ -50,6 +50,39 @@ h1 { font: 700 clamp(38px, 5.2vw, 60px)/1.05 var(--display); letter-spacing: -0.
 .ad .wrap { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 56px; align-items: center }
 .ad p { color: var(--muted); margin: 0 }
 .ad video { display: block; width: 100%; max-width: 540px; aspect-ratio: 1; border-radius: 20px; background: var(--navy); box-shadow: 0 20px 50px rgba(14, 26, 51, .15) }
+.ad .kicker, .kicker { font: 700 14px/1 var(--sans); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin: 0 0 12px }
+.ad p + p { margin-top: 14px }
+
+/* top navigation */
+header nav { margin-left: auto; display: flex; gap: 22px; font-size: 16px; font-weight: 600 }
+header nav a { text-decoration: none; color: var(--muted) }
+header nav a:hover { color: var(--navy) }
+
+/* business case */
+.case { padding: 80px 0 }
+.case .intro { color: var(--muted); max-width: 46em; margin: -12px 0 36px }
+.case h3 { font: 700 23px/1.25 var(--display); color: var(--navy); margin: 44px 0 16px }
+.cards3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; list-style: none; margin: 0; padding: 0 }
+.cards3 li { border: 1px solid var(--line); border-radius: 18px; padding: 24px; background: var(--white) }
+.cards3 .num { font: 700 34px/1.1 var(--display); color: var(--navy); margin: 0 0 6px }
+.cards3 h4 { font: 700 18px/1.3 var(--sans); color: var(--ink); margin: 0 0 8px }
+.cards3 p { margin: 0; color: var(--muted); font-size: 16px }
+.facts { margin: 0; padding-left: 22px; max-width: 52em }
+.facts li { margin-bottom: 12px }
+.src { font-size: 14px; color: var(--muted); white-space: nowrap }
+.note-box { border-left: 4px solid var(--flag); background: var(--ground); border-radius: 0 12px 12px 0; padding: 16px 20px; max-width: 52em; color: var(--ink) }
+details.sources { margin-top: 40px; border-top: 1px solid var(--line); padding-top: 20px; font-size: 15px; color: var(--muted) }
+details.sources summary { cursor: pointer; font-weight: 700; color: var(--navy); font-size: 16px }
+details.sources ol { padding-left: 0; list-style: none; margin: 16px 0 0 }
+details.sources li { margin-bottom: 8px; overflow-wrap: anywhere }
+
+/* video gallery */
+.videos { padding: 80px 0 96px; background: var(--ground) }
+.vgrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; list-style: none; margin: 0; padding: 0 }
+.vgrid li { background: var(--white); border: 1px solid var(--line); border-radius: 18px; padding: 16px 16px 20px }
+.vgrid video { display: block; width: 100%; aspect-ratio: 1; border-radius: 12px; background: var(--navy) }
+.vgrid h3 { font: 700 19px/1.25 var(--display); color: var(--navy); margin: 16px 0 6px }
+.vgrid p { margin: 0; color: var(--muted); font-size: 16px }
 
 .band { background: var(--ground); padding: 80px 0 }
 h2 { font: 700 clamp(28px, 3.4vw, 38px)/1.15 var(--display); color: var(--navy); margin: 0 0 28px; letter-spacing: -0.01em }
@@ -70,8 +103,10 @@ footer { border-top: 1px solid var(--line); padding: 28px 0; font-size: 15px; co
   .hero { padding: 48px 0 56px }
   .hero .wrap { grid-template-columns: 1fr; gap: 44px }
   .points { grid-template-columns: 1fr }
-  .band, .helps, .ad { padding: 56px 0 }
+  .band, .helps, .ad, .case, .videos { padding: 56px 0 }
   .ad .wrap { grid-template-columns: 1fr; gap: 28px }
+  .cards3, .vgrid { grid-template-columns: 1fr }
+  header nav { gap: 16px; font-size: 15px }
 }
 @media (max-width: 480px) {
   .app-open #app-layer { padding: 0 }
@@ -83,6 +118,7 @@ footer { border-top: 1px solid var(--line); padding: 28px 0; font-size: 15px; co
   blockquote { font-size: 18px; padding-left: 16px }
   .quote-note { margin-left: 20px }
   .cta { display: block; width: 100%; text-align: center }
+  header nav a.wide { display: none }
 }
 #app .screen { position: absolute; inset: 0 0 72px 0; display: none; flex-direction: column; overflow-y: auto }
 #app .screen.on { display: flex }
@@ -171,14 +207,16 @@ footer { border-top: 1px solid var(--line); padding: 28px 0; font-size: 15px; co
 <body>
 
 <header>
-  <div class="wrap"><a class="brand" href="./">SeatSync</a></div>
+  <div class="wrap"><a class="brand" href="./">SeatSync</a>
+    <nav aria-label="Sections"><a href="#commercial">Commercial</a><a href="#case">The problem</a><a class="wide" href="#helps">How it helps</a><a href="#videos">Videos</a></nav>
+  </div>
 </header>
 
 <main>
   <section class="hero">
     <div class="wrap">
       <div>
-        <h1>One live ticket count, from every website you sell on.</h1>
+        <h1>One ticket count, from every website you sell on.</h1>
         <p class="lede">SeatSync is a phone app for sports operations managers. It adds up ticket sales from every website, so you always know how many seats are left.</p>
         <a class="cta" href="#app" data-open-app>Open SeatSync</a>
       </div>
@@ -299,20 +337,22 @@ footer { border-top: 1px solid var(--line); padding: 28px 0; font-size: 15px; co
     </div>
   </section>
 
-  <section class="ad">
+  <section class="ad" id="commercial">
     <div class="wrap">
       <div>
-        <h2>See how it works</h2>
-        <p>Twenty seconds of the real app: add your websites, add a game, type in what each website sold, and check every payout.</p>
+        <div class="kicker">The commercial · 45 seconds</div>
+        <h2>"We sold the same seats twice."</h2>
+        <p>A flustered operations manager juggles three phones and a laptop, copies numbers into a spreadsheet, and oversells a game. Then they type each website's count into SeatSync, see the 10% warning, and catch a payout that doesn't match.</p>
+        <p>Made with Claude. Turn the sound on.</p>
       </div>
-      <video controls playsinline preload="metadata" poster="../media/ad-app/stills/still-12_5s.png">
-        <source src="../media/ad-app/seatsync-app-ad.mp4" type="video/mp4">
-        <a href="../media/ad-app/seatsync-app-ad.mp4">Watch the SeatSync video</a>
+      <video controls playsinline preload="metadata" poster="../media/ad/stills/scene-1_hook.png">
+        <source src="../media/ad/seatsync-ad.mp4" type="video/mp4">
+        <a href="../media/ad/seatsync-ad.mp4">Watch the SeatSync commercial</a>
       </video>
     </div>
   </section>
 
-  <section class="band">
+  <section class="band" id="problem">
     <div class="wrap">
       <h2>The problem</h2>
       <blockquote>
@@ -322,13 +362,72 @@ footer { border-top: 1px solid var(--line); padding: 28px 0; font-size: 15px; co
     </div>
   </section>
 
-  <section class="helps">
+  <section class="case" id="case">
+    <div class="wrap">
+      <h2>Who has the problem, and what it costs</h2>
+      <p class="intro">The operations manager of a professional sports team, who is responsible for ticket sales. The team sells on several websites at once, and no single place shows the combined total. Numbers in brackets point to the sources at the bottom of this section.</p>
+
+      <h3>Teams really do sell on several websites at once</h3>
+      <ul class="facts">
+        <li>MLB sends teams' seats through StubHub "and other Authorized Ticket Marketplaces" <span class="src">[12]</span>, while SeatGeek is "the Official Ticket Marketplace of MLB" <span class="src">[13]</span>. Individual teams sign their own deals too, like the Cleveland Guardians with SeatGeek <span class="src">[15]</span>.</li>
+        <li>The NFL is opening season-ticket resale so tickets can be "listed once and distributed through multiple participating marketplaces." <span class="src">[1]</span></li>
+        <li>Adding it all up is a written part of the job. The A's (MLB) want a ticket operations director with "experience managing ticketing revenue reconciliation" who can work with "third-party vendor platforms" <span class="src">[27]</span>. The Washington Capitals (NHL) list "Reconcile ticket sales revenue" as a duty <span class="src">[28]</span>.</li>
+      </ul>
+
+      <h3>What it costs them</h3>
+      <ul class="cards3">
+        <li>
+          <p class="num">Overselling</p>
+          <h4>Refunds, free tickets, make-goods</h4>
+          <p>In 2024 the WNBA's Atlanta Dream sold some seats twice and gave affected fans refunds, standing-room tickets, a meal, future tickets, and an on-court experience <span class="src">[20]</span>. A ticket-count error at the Savannah Bananas was estimated to cost up to $7 million in the worst case <span class="src">[21]</span>.</p>
+        </li>
+        <li>
+          <p class="num">$2.16M</p>
+          <h4>Empty seats, per home game</h4>
+          <p>One estimate of what the Kansas City Chiefs lose from unfilled seats each home game <span class="src">[6]</span>. It counts all empty seats, not only those caused by bad counts.</p>
+        </li>
+        <li>
+          <p class="num">Hours</p>
+          <h4>Staff time spent combining numbers</h4>
+          <p>The University of Minnesota needed "hours of cross-platform data wrangling" just to know "how many tickets were sold" <span class="src">[17]</span>. Maryland reported $75,000–80,000 a year saved after automating manual work <span class="src">[18]</span>.</p>
+        </li>
+      </ul>
+
+      <h3>Why not use something that already exists?</h3>
+      <ul class="facts">
+        <li><strong>Spreadsheets</strong> are what managers use today. They're slow and out of date as soon as they're finished.</li>
+        <li><strong>All-in-one ticketing systems</strong> mean switching the team's whole system, often under a long exclusive contract. FC Barcelona's runs "for the next five seasons" <span class="src">[25]</span>.</li>
+        <li><strong>The NFL's shared resale system</strong> covers season-ticket resale only, keeps Ticketmaster as the exclusive "platinum" partner, and has no start date yet <span class="src">[1]</span>.</li>
+        <li><strong>SeatSync</strong> works alongside the websites a team already uses. The trade-off: the manager types the numbers in.</li>
+      </ul>
+
+      <details class="sources">
+        <summary>Sources for this section</summary>
+        <ol>
+          <li>[1] TicketNews (Dave Clark), on Ticketmaster and NFL resale access for competitors, Oct 2026. ticketnews.com/2026/10/ticketmaster-nfl-resale-competitors-access/</li>
+          <li>[6] Yahoo Sports, "Study Finds Which Surprise NFL Team Loses the Most Revenue From Empty Stadium Seats," Sep 2, 2025 (Ticket Compare analysis). sports.yahoo.com/article/study-finds-surprise-nfl-team-141431775.html</li>
+          <li>[12] StubHub Newsroom, "Major League Baseball and StubHub Announce Direct Issuance Technology Partnership," Sep 4, 2025. newsroom.stubhub.com/?p=735</li>
+          <li>[13] MLB.com, "Major League Baseball Chooses SeatGeek as the League's Official Ticket Marketplace," Feb 27, 2023. mlb.com/press-release/release-mlb-teams-with-seatgeek-02-27-23</li>
+          <li>[15] MLB.com, Cleveland Guardians press release on SeatGeek as the team's Official Ticket Marketplace, Mar 20, 2025.</li>
+          <li>[17] AWS Public Sector Blog, "How the University of Minnesota Athletics built a unified data layer to drive fan engagement with AWS," Jun 27, 2025.</li>
+          <li>[18] AWS Public Sector Blog, "University of Maryland Athletics Transforms Fan Experience with AWS," May 4, 2026.</li>
+          <li>[20] 11Alive (Dajhea Jones), on the Atlanta Dream's refunds and compensation after a ticketing error, May 31, 2024.</li>
+          <li>[21] Atlanta Journal-Constitution (Adam Van Brimmer), on the Savannah Bananas' free-ticket make-good, Feb 7, 2025.</li>
+          <li>[25] Fever Newsroom, press release on FC Barcelona naming Fever its exclusive ticketing provider, Aug 1, 2024.</li>
+          <li>[27] The A's (MLB), "Director, Ticket Operations," job posting on JobsInSports, 2026. jobsinsports.com/content/jobs/index.cfm?jobId=453419891</li>
+          <li>[28] Monumental Sports &amp; Entertainment (Washington Capitals), "Senior Director, Ticket Operations," job posting on SportsTechJobs, 2026.</li>
+        </ol>
+      </details>
+    </div>
+  </section>
+
+  <section class="helps" id="helps">
     <div class="wrap">
       <h2>How SeatSync helps</h2>
       <ul class="points">
         <li>
           <div class="icon"><svg viewBox="0 0 24 24"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/></svg></div>
-          <h3>One live total</h3>
+          <h3>One total</h3>
           <p>See tickets sold and seats left for every game, across every website, on one screen.</p>
         </li>
         <li>
@@ -344,10 +443,42 @@ footer { border-top: 1px solid var(--line); padding: 28px 0; font-size: 15px; co
       </ul>
     </div>
   </section>
+
+  <section class="videos" id="videos">
+    <div class="wrap">
+      <h2>More videos</h2>
+      <ul class="vgrid">
+        <li>
+          <video controls playsinline preload="metadata" poster="../media/ad-app/stills/still-12_5s.png">
+            <source src="../media/ad-app/seatsync-app-ad.mp4" type="video/mp4">
+            <a href="../media/ad-app/seatsync-app-ad.mp4">Watch the app recording</a>
+          </video>
+          <h3>See how it works · 20 s</h3>
+          <p>The real app in use: add your websites, add a game, type in what each website sold, and check every payout.</p>
+        </li>
+        <li>
+          <video controls playsinline preload="metadata" poster="../media/ad-short/stills/still-5s.png">
+            <source src="../media/ad-short/seatsync-ad-short.mp4" type="video/mp4">
+            <a href="../media/ad-short/seatsync-ad-short.mp4">Watch the 12-second cut</a>
+          </video>
+          <h3>12-second cut · for social media</h3>
+          <p>The hook, the app and the closing line from the commercial. The last frame matches the first, so it loops.</p>
+        </li>
+        <li>
+          <video controls playsinline preload="metadata" poster="../media/showreel/stills/still_06s.png">
+            <source src="../media/showreel/showreel.mp4" type="video/mp4">
+            <a href="../media/showreel/showreel.mp4">Watch the showreel</a>
+          </video>
+          <h3>Showreel · 15 s</h3>
+          <p>A quick showreel of SeatSync, made from the class showreel prompt.</p>
+        </li>
+      </ul>
+    </div>
+  </section>
 </main>
 
 <footer>
-  <div class="wrap">SeatSync</div>
+  <div class="wrap">SeatSync · Made by Mia DiPerna for MGMT 342</div>
 </footer>
 
 <script>
