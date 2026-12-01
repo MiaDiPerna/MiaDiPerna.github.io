@@ -16,16 +16,22 @@ The app and the website are one file. You don't need to install anything.
 **On a phone screen**
 - **Easiest:** open https://miadiperna.github.io/Module_4/module4-app/seatsync/ on your phone and tap **Open SeatSync**.
 - **From this folder:** open `seatsync/index.html` in Chrome or Edge on a computer, press **F12**, then press **Ctrl+Shift+M** (Cmd+Shift+M on a Mac) to switch to a phone-sized screen, and reload the page.
+- **Put it on your home screen like a real app:** open the online link above on your phone.
+  - **iPhone (Safari):** tap the Share button, then **Add to Home Screen**.
+  - **Android (Chrome):** tap the ⋮ menu, then **Add to Home screen** or **Install app**.
+
+  SeatSync gets its own icon, opens straight into the app with no browser bars, and keeps working with no internet after the first time. This works only from the online version; phones don't allow it for a file opened from a folder.
 
 **No internet?** Everything works offline. Only the fonts need the internet; without it, the page uses your computer's standard font.
 
 ### Try it in 2 minutes
 1. **Your websites:** type `Team website`, tap **Add**, then add `Ticketmaster`. Tap **Continue**.
-2. **Home:** tap **+ Add game**. Enter `vs. Harbor City`, any date, and `1000` total seats.
-3. **Game:** type `600` for Team website and `320` for Ticketmaster. Tap **Save**. The total shows 920 sold and 80 seats left, and the 10% warning appears.
-4. Tap **Back to Home**. The game shows "10% left" and the warning is at the top.
-5. **Payouts:** tap Team website. Enter `50000` sold and `48750` paid. Tap **Save**. It's marked **Flagged**. Tap it to see the $1,250 difference.
-6. **Invite staff:** enter an email. Your email app opens with an invite already written.
+2. **Home:** tap **+ Add game**. Enter `vs. Harbor City`, any date, and `1000` total seats. Until you enter ticket counts, the game says "Ticket counts not entered yet."
+3. **Game:** type `600` for Team website and `320` for Ticketmaster. Tap **Save**. The total shows 920 sold and 80 seats left, the 10% warning appears, and the game shows "Updated today" with the time.
+4. **Fix a mistake:** tap **Edit game name, date or seats**, change the seats to `2000`, and tap **Save changes**. Seats left becomes 1,080 and the warning goes away.
+5. Tap **Back to Home**. Each game shows its totals and when its numbers were last updated.
+6. **Payouts:** tap Team website. Enter `50000` sold and `48750` paid. Tap **Save**. It's marked **Flagged**. Tap it to see the $1,250 difference.
+7. **Invite staff:** enter an email. Your email app opens with an invite already written.
 
 ### Good to know
 - Your numbers are saved in your browser on that device only. Nothing is sent anywhere. To start over, remove the websites and games in the app, or clear the browser's data for the page.
@@ -35,7 +41,7 @@ The app and the website are one file. You don't need to install anything.
 
 | Deliverable | Files |
 |---|---|
-| **Web app** | `seatsync/index.html`: the five screens (Your websites, Home, Game, Payouts, Invite staff), built only from what `solution.md` lists. |
+| **Web app** | `seatsync/index.html`: the five screens (Your websites, Home, Game, Payouts, Invite staff), built only from what `solution.md` lists. `seatsync/manifest.webmanifest`, `sw.js` and the icon files let it be installed on a phone's home screen and work offline. |
 | **Website** | `seatsync/index.html`: one page with everything together: the app, the commercial, the business case (problem, costs, evidence with sources), and the other videos. Built from `web-page.md`. `SeatSync-Website.html` is the same page as one self-contained file, with every video and image built in, so it works even on its own. |
 | **Video** | `media/ad/seatsync-ad.mp4`: **the commercial** (45 seconds, made with Claude from `ad-script.md`). It plays on the website, near the top. See "Videos" below for the extras. |
 | **Business case** | `problem.md`: who has the problem, what it costs them, and how they'd know it's solved. `evidence.md`: the sources, survey results, and what's still missing. |
@@ -57,5 +63,6 @@ Each video's folder holds the HTML it was drawn from and the script that recorde
 
 - **Typing the numbers in instead of connecting to ticket websites.** My first plan had SeatSync log in to each ticket website and take sold seats off the others automatically. That would need each website's permission to read and change its sales data, and pro teams are often tied to one ticketing company's contract (`evidence.md`, source 1). So on Nov 17 I changed the working app to have the manager type the numbers in. On Dec 1 I updated the website wording ("one ticket count," not "live") and remade the commercial's app scene to match.
 - **Keeping the app small on purpose.** It has exactly five screens. `solution.md` lists 13 things it does not do, such as selling tickets, setting prices, scanning tickets, or sending notifications by itself.
+- **Three additions on Dec 1, each tied to the problem.** Because the manager types numbers in, the count is only as fresh as the last time someone saved it, so each game now shows when its numbers were last updated, which supports the "Freshness" goal in `problem.md`. A game's name, date or seats can be edited, so a typo no longer means deleting the game. And SeatSync can be installed on a phone's home screen and works offline, so it acts like a real phone app and still opens if the internet drops.
 - **Being honest about weak evidence.** My survey got only 2 answers, from people who haven't done the job, so I didn't let it change the plan, and `evidence.md` labels those answers as guesses. Sources I couldn't open and check are listed separately instead of used, and every source is labeled with who wrote it, since many are companies that sell ticketing software.
 - **A funny commercial.** Ticket counts and spreadsheets are dry, so the commercial opens with a manager juggling three phones and selling the same seats twice.

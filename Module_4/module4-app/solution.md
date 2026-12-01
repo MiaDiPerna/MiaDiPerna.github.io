@@ -15,7 +15,7 @@
 **Checking sales:**
 1. Open SeatSync. Home shows each game with tickets sold and seats left across all websites.
 2. Tap "Add game" to add a game: its name, date, and total seats.
-3. Tap a game, type in how many tickets each website sold, and tap Save.
+3. Tap a game, type in how many tickets each website sold, and tap Save. The game shows when its numbers were last saved (for example, "Updated today, 3:42 PM").
 4. When a game reaches 10% of seats left, SeatSync shows a warning on Home and on the Game screen. The manager then takes the remaining seats off each website by hand.
 
 **Checking payouts:**
@@ -32,7 +32,7 @@
 - **Tap Remove:** removes a website and its numbers.
 
 **2. Home**
-- **Shows:** each game, with tickets sold and seats left across all websites.
+- **Shows:** each game, with tickets sold and seats left across all websites, and when its numbers were last saved ("Ticket counts not entered yet" if never).
 - **Shows:** a warning for any game with 10% of seats or fewer left.
 - **Tap Add game:** type the game's name, date, and total seats.
 - **Tap a game:** opens the Game screen.
@@ -41,7 +41,8 @@
 
 **3. Game**
 - **Shows:** total sold and seats left, then a box for how many tickets each website sold.
-- **Type the numbers and tap Save:** updates the total.
+- **Type the numbers and tap Save:** updates the total and the "Updated" time.
+- **Tap Edit game name, date or seats:** fix the game's name, date, or total seats.
 - **Tap Delete this game:** removes the game.
 - **Tap back:** returns to Home.
 
@@ -55,6 +56,8 @@
 - **Tap "Invite":** type a staff member's email, and SeatSync opens the email app with the invite written.
 
 There are only these five screens. Everything is saved on the phone or computer it was typed into.
+
+**On a phone (added Dec 1):** from the online version, SeatSync can be added to the home screen. It then opens straight into the app with its own icon, and works with no internet once it has been opened online.
 
 ## What it does not do
 SeatSync does only the things in the one-sentence description. It does not:
@@ -78,7 +81,7 @@ Anything not listed in "The screens" is not part of SeatSync.
 
 **What the manager types in:** the name of each ticket website, each game's name, date, and total seats, how many tickets each website sold per game, what each website sold and paid, and the email of each staff member to invite.
 
-**What the app works out:** the combined total, seats left, when a game hits 10% of seats left, and which payouts don't match their sales.
+**What the app works out:** the combined total, seats left, when each game's numbers were last saved, when a game hits 10% of seats left, and which payouts don't match their sales.
 
 ---
 

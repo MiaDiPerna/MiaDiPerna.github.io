@@ -5,6 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SeatSync</title>
 <meta name="description" content="SeatSync is a phone app for sports operations managers. It adds up ticket sales from every website, so you always know how many seats are left.">
+<!-- Install on a phone's home screen -->
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#1B2F5B">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="SeatSync">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Space+Grotesk:wght@600;700&display=swap">
@@ -143,6 +152,8 @@ footer { border-top: 1px solid var(--line); padding: 28px 0; font-size: 15px; co
 #app button.card:hover { border-color: #B9C4D6 }
 #app .g-name { font-weight: 700; font-size: 17px; overflow-wrap: anywhere }
 #app .g-date { font-size: 13px; color: var(--muted) }
+#app .g-upd { font-size: 12px; color: var(--muted); margin-top: 2px }
+#app .g-upd.never { color: #A34A00; font-weight: 600 }
 #app .nums { display: flex; gap: 26px; margin-top: 6px }
 #app .nums b { display: block; font-size: 22px; line-height: 1.15; font-variant-numeric: tabular-nums }
 #app .nums span { font-size: 12px; color: var(--muted) }
@@ -268,6 +279,7 @@ footer { border-top: 1px solid var(--line); padding: 28px 0; font-size: 15px; co
                   <div class="saved" id="game-saved" aria-live="polite"></div>
                 </form>
                 <p class="hint">SeatSync can't change your listings. When a game is nearly sold out, take the seats off each website yourself.</p>
+                <button class="btn ghost" id="edit-game">Edit game name, date or seats</button>
                 <button class="btn danger" id="del-game">Delete this game</button>
               </div>
             </section>
@@ -299,12 +311,12 @@ footer { border-top: 1px solid var(--line); padding: 28px 0; font-size: 15px; co
             <!-- Add game sheet -->
             <div class="sheet-bg" id="game-sheet">
               <form class="sheet" id="add-game-form" novalidate>
-                <h2>Add game</h2>
+                <h2 id="game-sheet-title">Add game</h2>
                 <label for="gn">Opponent or game name</label><input id="gn" placeholder="vs. Harbor City" autocomplete="off" maxlength="40">
                 <label for="gd">Date</label><input id="gd" type="date">
                 <label for="gs">Total seats</label><input id="gs" type="number" inputmode="numeric" min="1" step="1" placeholder="10000">
                 <div class="err" id="g-err"></div>
-                <div class="nav"><button type="button" class="btn ghost" data-close>Cancel</button><button class="btn">Add game</button></div>
+                <div class="nav"><button type="button" class="btn ghost" data-close>Cancel</button><button class="btn" id="game-sheet-btn">Add game</button></div>
               </form>
             </div>
 
@@ -503,6 +515,15 @@ function niceDate(iso) {
   return new Date(y, m - 1, d).toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' });
 }
 const pct = (g) => Math.min(100, Math.max(0, soldOf(g) / g.seats * 100)).toFixed(2);
+// When this game's ticket counts were last saved, e.g. "Updated today, 3:42 PM"
+function updatedLine(g) {
+  if (!g.updated) return '<div class="g-upd never">Ticket counts not entered yet</div>';
+  const d = new Date(g.updated), now = new Date();
+  const time = d.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });
+  const days = Math.round((new Date(now.toDateString()) - new Date(d.toDateString())) / 86400000);
+  const day = days === 0 ? 'today' : days === 1 ? 'yesterday' : d.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' });
+  return `<div class="g-upd">Updated ${day}, ${time}</div>`;
+}
 
 function go(id, quiet) {
   if (id === 'home') renderHome();
@@ -560,21 +581,35 @@ function renderHome() {
   $('#game-list').innerHTML = games.length ? games.map((g) => {
     const s = soldOf(g);
     return `<button class="card" data-game="${g.id}">
-      <div class="row"><div><div class="g-name">${esc(g.name)}</div><div class="g-date">${niceDate(g.date)}</div></div>
+      <div class="row"><div><div class="g-name">${esc(g.name)}</div><div class="g-date">${niceDate(g.date)}</div>${updatedLine(g)}</div>
       ${lowSeats(g) ? '<span class="pill flag">10% left</span>' : ''}</div>
       <div class="nums"><div><b>${n(s)}</b><span>sold</span></div><div><b>${n(g.seats - s)}</b><span>seats left</span></div></div>
       <div class="bar"><i style="width:${pct(g)}%"></i></div>
     </button>`;
   }).join('') : '<div class="empty">No games yet. Tap “Add game” to start.</div>';
 }
-$('#open-add-game').addEventListener('click', () => {
-  $('#add-game-form').reset(); $('#g-err').textContent = ''; openSheet('#game-sheet', '#gn');
-});
+// The same sheet adds a new game or edits the open one (editingId set).
+let editingId = null;
+function openGameSheet(g) {
+  editingId = g ? g.id : null;
+  $('#add-game-form').reset(); $('#g-err').textContent = '';
+  $('#game-sheet-title').textContent = g ? 'Edit game' : 'Add game';
+  $('#game-sheet-btn').textContent = g ? 'Save changes' : 'Add game';
+  if (g) { $('#gn').value = g.name; $('#gd').value = g.date || ''; $('#gs').value = g.seats; }
+  openSheet('#game-sheet', '#gn');
+}
+$('#open-add-game').addEventListener('click', () => openGameSheet(null));
 $('#add-game-form').addEventListener('submit', (e) => {
   e.preventDefault();
   const name = $('#gn').value.trim(), date = $('#gd').value, seats = Number($('#gs').value);
   if (!name) { $('#g-err').textContent = 'Type a game name.'; return; }
   if (!Number.isInteger(seats) || seats < 1) { $('#g-err').textContent = 'Total seats must be a whole number above 0.'; return; }
+  if (editingId) {
+    const g = data.games.find((x) => x.id === editingId);
+    Object.assign(g, { name, date, seats }); save(); closeSheets(); openGame(g.id);
+    $('#game-saved').textContent = 'Game details saved.';
+    return;
+  }
   const g = { id: uid(), name, date, seats, sold: {} };
   data.games.push(g); save(); closeSheets(); openGame(g.id);
 });
@@ -590,6 +625,7 @@ function renderGameSum() {
     ${lowSeats(g) ? '<div class="warn" role="status" style="margin-bottom:10px">10% of seats or fewer left for this game.</div>' : ''}
     <div class="card">
       <div class="g-date">${niceDate(g.date)} · ${n(g.seats)} seats</div>
+      ${updatedLine(g)}
       <div class="nums"><div><b>${n(s)}</b><span>total sold</span></div><div><b>${n(g.seats - s)}</b><span>seats left</span></div></div>
       <div class="bar"><i style="width:${pct(g)}%"></i></div>
     </div>`;
@@ -612,9 +648,11 @@ $('#game-form').addEventListener('submit', (e) => {
     if (!Number.isInteger(v) || v < 0) { $('#game-saved').textContent = 'Ticket counts must be whole numbers, 0 or more.'; i.focus(); return; }
   }
   inputs.forEach((i) => { currentGame.sold[i.dataset.site] = i.value === '' ? 0 : Number(i.value); });
+  currentGame.updated = Date.now();
   save(); renderGameSum(); $('#game-saved').textContent = 'Saved.';
 });
 $('#game-sites').addEventListener('input', () => { $('#game-saved').textContent = ''; });
+$('#edit-game').addEventListener('click', () => openGameSheet(currentGame));
 $('#del-game').addEventListener('click', () => {
   if (!confirm(`Delete ${currentGame.name}? This can't be undone.`)) return;
   data.games = data.games.filter((g) => g.id !== currentGame.id); save(); go('home');
@@ -711,6 +749,10 @@ window.addEventListener('popstate', () => { if (!(history.state && history.state
 document.querySelectorAll('[data-open-app]').forEach((b) => b.addEventListener('click', (e) => { e.preventDefault(); cameFromPage = true; openApp(); }));
 $('#close-app').addEventListener('click', closeApp);
 if (location.hash === '#app') { history.replaceState({ app: true }, '', '#app'); openApp(); }
+
+// ---------- Installed on a phone: open straight into the app, and work offline ----------
+// (Offline support needs the online version; opening the file from a folder skips it.)
+if (location.protocol === 'https:' && 'serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
 </script>
 </body>
 </html>
