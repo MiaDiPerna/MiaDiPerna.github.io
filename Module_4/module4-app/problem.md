@@ -1,5 +1,8 @@
 # The problem
 A sports team sells tickets on several online platforms at once, and no single place shows the combined total. The operations manager can't get a clear, current count of tickets sold.
+
+**Why I chose this problem:** I want to work on the business side of sports, in a front office, in operations or in ticketing. Keeping an accurate count of tickets across every website is a problem I would face in that job.
+
 ## Who has it
 The operations manager of a professional sports team, who is responsible for ticket sales. The missing count causes problems at every stage of the season:
 - **Game week:** deciding on promotions, staffing, and whether to release more seats.

@@ -11,7 +11,7 @@ SeatSync is a phone app for sports operations managers. It adds up ticket sales 
 
 ## How the app helps
 - **One total:** see tickets sold and seats left for every game, across every website, on one screen.
-- **No overselling:** SeatSync warns you when a game has 10% of seats or fewer left, so you can take the last seats off each website before you oversell.
+- **No overselling:** SeatSync warns you when a game has 10% of seats or fewer left, so you can take the last seats off each website before you oversell, and tells you right away if the websites together have already sold too many.
 - **No missed payouts:** SeatSync checks each website's payout against its sales and flags any that don't match.
 
 ## What to do next

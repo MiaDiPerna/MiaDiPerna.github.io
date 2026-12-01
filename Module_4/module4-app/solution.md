@@ -33,14 +33,14 @@
 
 **2. Home**
 - **Shows:** each game, with tickets sold and seats left across all websites, and when its numbers were last saved ("Ticket counts not entered yet" if never).
-- **Shows:** a warning for any game with 10% of seats or fewer left.
+- **Shows:** a warning for any game with 10% of seats or fewer left, or a red "Oversold by N seats" warning if the websites together sold more tickets than the game has seats.
 - **Tap Add game:** type the game's name, date, and total seats.
 - **Tap a game:** opens the Game screen.
 - **Tap Payouts:** opens the Payouts screen.
 - **Tap Invite staff:** opens the Invite staff screen.
 
 **3. Game**
-- **Shows:** total sold and seats left, then a box for how many tickets each website sold.
+- **Shows:** total sold and seats left (with the 10% or oversold warning when it applies), then a box for how many tickets each website sold.
 - **Type the numbers and tap Save:** updates the total and the "Updated" time.
 - **Tap Edit game name, date or seats:** fix the game's name, date, or total seats.
 - **Tap Delete this game:** removes the game.
@@ -71,7 +71,7 @@ SeatSync does only the things in the one-sentence description. It does not:
 - scan tickets at the gate
 - contact fans or do marketing
 - make charts, reports, or predictions
-- show any warning other than the 10% seats-left warning
+- show any warning other than the 10% seats-left warning and the oversold warning
 - support more than one team
 - replace the team's ticketing system
 
@@ -81,12 +81,16 @@ Anything not listed in "The screens" is not part of SeatSync.
 
 **What the manager types in:** the name of each ticket website, each game's name, date, and total seats, how many tickets each website sold per game, what each website sold and paid, and the email of each staff member to invite.
 
-**What the app works out:** the combined total, seats left, when each game's numbers were last saved, when a game hits 10% of seats left, and which payouts don't match their sales.
+**What the app works out:** the combined total, seats left, when each game's numbers were last saved, when a game hits 10% of seats left, when a game is oversold and by how many seats, and which payouts don't match their sales.
 
 ---
 
 ## Notes kept from earlier drafts (not part of the template)
-- **Pricing:** yearly subscription per team. TODO: Price per year.
+- **Pricing:** **$6,000 a year per team** ($500 a month).
+  - **Why this price:** University of Maryland Athletics reported saving $75,000-80,000 a year after automating manual ticketing and reporting work (`evidence.md`, source 18). SeatSync costs less than 10% of that, so even a small share of that time back covers it.
+  - **Who can afford it:** it's low enough for college and minor-league teams, not only pro teams with big budgets.
+  - **What it protects against:** one oversold game can mean refunds, free tickets and make-goods for every affected fan (`evidence.md`, source 20).
+  - **Not tested yet:** whether teams would pay this. That would be part of the interviews in "How I'd test this next" (`evidence.md`).
 - **Why not an all-in-one system like Fever:** no switching websites, cheaper, and a simple phone app built for the manager.
 - **Risk:** connecting to ticket websites automatically (instead of typing numbers in) would need those websites to let outside apps read sales data. Automatic seat removal would also need permission to change listings. Because of this, the working version (Nov 17) has the manager type the numbers in.
 - **Risk:** pro teams often have big ticketing contracts already. Ticketmaster currently has exclusive access to NFL season-ticket resale (see `evidence.md`), which could limit which websites SeatSync can connect to.

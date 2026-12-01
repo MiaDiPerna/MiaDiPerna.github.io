@@ -4,6 +4,8 @@
 
 SeatSync is a phone app for the operations manager of a professional sports team. The team sells tickets on several websites at once, and no single place shows the combined total. The manager types in each website's sales, and SeatSync shows one total per game, warns when a game has 10% of seats or fewer left, and flags any website whose payout doesn't match its sales.
 
+**Why this problem:** I want to work on the business side of sports, in a front office, in operations or in ticketing, and keeping an accurate ticket count across every website is a problem I would face in that job. SeatSync would cost a team $6,000 a year (reasoning in `solution.md`).
+
 ## How to run the app
 
 The app and the website are one file. You don't need to install anything.
@@ -29,9 +31,10 @@ The app and the website are one file. You don't need to install anything.
 2. **Home:** tap **+ Add game**. Enter `vs. Harbor City`, any date, and `1000` total seats. Until you enter ticket counts, the game says "Ticket counts not entered yet."
 3. **Game:** type `600` for Team website and `320` for Ticketmaster. Tap **Save**. The total shows 920 sold and 80 seats left, the 10% warning appears, and the game shows "Updated today" with the time.
 4. **Fix a mistake:** tap **Edit game name, date or seats**, change the seats to `2000`, and tap **Save changes**. Seats left becomes 1,080 and the warning goes away.
-5. Tap **Back to Home**. Each game shows its totals and when its numbers were last updated.
-6. **Payouts:** tap Team website. Enter `50000` sold and `48750` paid. Tap **Save**. It's marked **Flagged**. Tap it to see the $1,250 difference.
-7. **Invite staff:** enter an email. Your email app opens with an invite already written.
+5. **Oversold:** open the game again and change Ticketmaster to `1500`, then tap **Save**. A red "Oversold by 100 seats" warning appears, because 2,100 tickets were sold for 2,000 seats. Change it back to `320`.
+6. Tap **Back to Home**. Each game shows its totals and when its numbers were last updated.
+7. **Payouts:** tap Team website. Enter `50000` sold and `48750` paid. Tap **Save**. It's marked **Flagged**. Tap it to see the $1,250 difference.
+8. **Invite staff:** enter an email. Your email app opens with an invite already written.
 
 ### Good to know
 - Your numbers are saved in your browser on that device only. Nothing is sent anywhere. To start over, remove the websites and games in the app, or clear the browser's data for the page.
@@ -63,6 +66,6 @@ Each video's folder holds the HTML it was drawn from and the script that recorde
 
 - **Typing the numbers in instead of connecting to ticket websites.** My first plan had SeatSync log in to each ticket website and take sold seats off the others automatically. That would need each website's permission to read and change its sales data, and pro teams are often tied to one ticketing company's contract (`evidence.md`, source 1). So on Nov 17 I changed the working app to have the manager type the numbers in. On Dec 1 I updated the website wording ("one ticket count," not "live") and remade the commercial's app scene to match.
 - **Keeping the app small on purpose.** It has exactly five screens. `solution.md` lists 13 things it does not do, such as selling tickets, setting prices, scanning tickets, or sending notifications by itself.
-- **Three additions on Dec 1, each tied to the problem.** Because the manager types numbers in, the count is only as fresh as the last time someone saved it, so each game now shows when its numbers were last updated, which supports the "Freshness" goal in `problem.md`. A game's name, date or seats can be edited, so a typo no longer means deleting the game. And SeatSync can be installed on a phone's home screen and works offline, so it acts like a real phone app and still opens if the internet drops.
+- **Four additions on Dec 1, each tied to the problem.** A red "Oversold by N seats" warning appears when the websites together sell more tickets than a game has seats, since overselling is the first cost in `problem.md`. Because the manager types numbers in, the count is only as fresh as the last time someone saved it, so each game now shows when its numbers were last updated, which supports the "Freshness" goal in `problem.md`. A game's name, date or seats can be edited, so a typo no longer means deleting the game. And SeatSync can be installed on a phone's home screen and works offline, so it acts like a real phone app and still opens if the internet drops.
 - **Being honest about weak evidence.** My survey got only 2 answers, from people who haven't done the job, so I didn't let it change the plan, and `evidence.md` labels those answers as guesses. Sources I couldn't open and check are listed separately instead of used, and every source is labeled with who wrote it, since many are companies that sell ticketing software.
 - **A funny commercial.** Ticket counts and spreadsheets are dry, so the commercial opens with a manager juggling three phones and selling the same seats twice.

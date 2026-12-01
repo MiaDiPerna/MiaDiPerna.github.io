@@ -168,6 +168,8 @@ footer { border-top: 1px solid var(--line); padding: 28px 0; font-size: 15px; co
 #app .detail span:nth-child(even) { text-align: right }
 
 #app .warn { background: var(--warn-bg); border: 1px solid var(--flag); border-radius: 14px; padding: 10px 14px; font-size: 14px; font-weight: 600 }
+#app .warn.over { background: #FDECEA; border-color: #B3261E; color: #7A1A14 }
+#app .pill.over { background: #B3261E; color: #FFFFFF }
 
 #app .nav { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 4px }
 #app .btn { background: var(--navy); color: var(--white); border: 0; border-radius: 14px; padding: 14px 16px; font-weight: 600 }
@@ -375,7 +377,7 @@ footer { border-top: 1px solid var(--line); padding: 28px 0; font-size: 15px; co
   <section class="case" id="case">
     <div class="wrap">
       <h2>Who has the problem, and what it costs</h2>
-      <p class="intro">The operations manager of a professional sports team, who is responsible for ticket sales. The team sells on several websites at once, and no single place shows the combined total. Numbers in brackets point to the sources at the bottom of this section.</p>
+      <p class="intro">I chose this problem because I want to work on the business side of sports, in a front office, in operations or in ticketing, and this is a problem I would face in that job. The person who has it: the operations manager of a professional sports team, who is responsible for ticket sales. The team sells on several websites at once, and no single place shows the combined total. Numbers in brackets point to the sources at the bottom of this section.</p>
 
       <h3>Teams really do sell on several websites at once</h3>
       <ul class="facts">
@@ -443,7 +445,7 @@ footer { border-top: 1px solid var(--line); padding: 28px 0; font-size: 15px; co
         <li>
           <div class="icon"><svg viewBox="0 0 24 24"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></div>
           <h3>No overselling</h3>
-          <p>SeatSync warns you when a game has 10% of seats or fewer left, so you can take the last seats off each website before you oversell.</p>
+          <p>SeatSync warns you when a game has 10% of seats or fewer left, so you can take the last seats off each website before you oversell, and tells you right away if the websites together have already sold too many.</p>
         </li>
         <li>
           <div class="icon"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h4"/></svg></div>
@@ -507,6 +509,10 @@ const usd = (x) => '$' + x.toLocaleString('en-US', { minimumFractionDigits: 2, m
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const soldOf = (g) => data.sites.reduce((a, s) => a + (g.sold[s.id] || 0), 0);
 const lowSeats = (g) => { const left = g.seats - soldOf(g); return left <= g.seats * 0.1; };
+// Oversold: the websites together sold more tickets than the game has seats. Returns how many too many (0 if not).
+const overBy = (g) => Math.max(0, soldOf(g) - g.seats);
+const seatsLeft = (g) => Math.max(0, g.seats - soldOf(g));
+const seatWord = (k) => k === 1 ? 'seat' : 'seats';
 function niceDate(iso) {
   if (!iso) return 'No date';
   const [y, m, d] = iso.split('-').map(Number);
@@ -574,14 +580,15 @@ $('#to-home').addEventListener('click', () => go('home'));
 // ---------- 2. Home ----------
 function renderHome() {
   const games = [...data.games].sort((a, b) => (a.date || '9999').localeCompare(b.date || '9999'));
-  $('#home-warn').innerHTML = games.filter(lowSeats).map((g) =>
-    `<div class="warn" role="status">10% of seats or fewer left: ${esc(g.name)}</div>`).join('');
+  $('#home-warn').innerHTML = games.filter(lowSeats).map((g) => overBy(g)
+    ? `<div class="warn over" role="status">Oversold by ${n(overBy(g))} ${seatWord(overBy(g))}: ${esc(g.name)}</div>`
+    : `<div class="warn" role="status">10% of seats or fewer left: ${esc(g.name)}</div>`).join('');
   $('#game-list').innerHTML = games.length ? games.map((g) => {
     const s = soldOf(g);
     return `<button class="card" data-game="${g.id}">
       <div class="row"><div><div class="g-name">${esc(g.name)}</div><div class="g-date">${niceDate(g.date)}</div>${updatedLine(g)}</div>
-      ${lowSeats(g) ? '<span class="pill flag">10% left</span>' : ''}</div>
-      <div class="nums"><div><b>${n(s)}</b><span>sold</span></div><div><b>${n(g.seats - s)}</b><span>seats left</span></div></div>
+      ${overBy(g) ? '<span class="pill over">Oversold</span>' : lowSeats(g) ? '<span class="pill flag">10% left</span>' : ''}</div>
+      <div class="nums"><div><b>${n(s)}</b><span>sold</span></div><div><b>${n(seatsLeft(g))}</b><span>seats left</span></div></div>
       <div class="bar"><i style="width:${pct(g)}%"></i></div>
     </button>`;
   }).join('') : '<div class="empty">No games yet. Tap “Add game” to start.</div>';
@@ -620,11 +627,12 @@ let currentGame = null;
 function renderGameSum() {
   const g = currentGame, s = soldOf(g);
   $('#game-sum').innerHTML = `
-    ${lowSeats(g) ? '<div class="warn" role="status" style="margin-bottom:10px">10% of seats or fewer left for this game.</div>' : ''}
+    ${overBy(g) ? `<div class="warn over" role="status" style="margin-bottom:10px">Oversold by ${n(overBy(g))} ${seatWord(overBy(g))}. The websites together have sold more tickets than this game has seats.</div>`
+      : lowSeats(g) ? '<div class="warn" role="status" style="margin-bottom:10px">10% of seats or fewer left for this game.</div>' : ''}
     <div class="card">
       <div class="g-date">${niceDate(g.date)} · ${n(g.seats)} seats</div>
       ${updatedLine(g)}
-      <div class="nums"><div><b>${n(s)}</b><span>total sold</span></div><div><b>${n(g.seats - s)}</b><span>seats left</span></div></div>
+      <div class="nums"><div><b>${n(s)}</b><span>total sold</span></div><div><b>${n(seatsLeft(g))}</b><span>seats left</span></div></div>
       <div class="bar"><i style="width:${pct(g)}%"></i></div>
     </div>`;
 }
