@@ -16,7 +16,7 @@ The app and the website are one file. You don't need to install anything.
 3. Click **Open SeatSync**. The app opens full screen. You can also use it right on the page, inside the phone picture.
 
 **On a phone screen**
-- **Easiest:** open https://miadiperna.github.io/Module_4/module4-app/seatsync/ on your phone and tap **Open SeatSync**.
+- **Easiest:** on your phone, type **miadiperna.github.io/seatsync** (all lowercase) and tap **Open SeatSync**. The full link is https://miadiperna.github.io/Module_4/module4-app/seatsync/ (the capital M in `Module_4` matters if you type it).
 - **From this folder:** open `seatsync/index.html` in Chrome or Edge on a computer, press **F12**, then press **Ctrl+Shift+M** (Cmd+Shift+M on a Mac) to switch to a phone-sized screen, and reload the page.
 - **Put it on your home screen like a real app:** open the online link above on your phone.
   - **iPhone (Safari):** tap the Share button, then **Add to Home Screen**.
