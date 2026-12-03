@@ -30,6 +30,7 @@
 - **Shows:** the list of websites the team sells tickets on.
 - **Type a name and tap Add:** adds a website.
 - **Tap Remove:** removes a website and its numbers.
+- **Tap Try with example data** (only before any websites are added): fills in 4 websites, 4 games and 3 payouts with made-up numbers, so someone can see every screen right away. Home then shows a note with **Clear it and start my own**, which empties everything.
 
 **2. Home**
 - **Shows:** each game, with tickets sold and seats left across all websites, and when its numbers were last saved ("Ticket counts not entered yet" if never).

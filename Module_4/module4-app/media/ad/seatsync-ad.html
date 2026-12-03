@@ -213,6 +213,7 @@ body { display: flex; align-items: center; justify-content: center; overflow: hi
   <div class="text" id="tCap" style="top:58px;font-size:56px;height:90px"></div>
   <div class="text" id="tWord" style="top:500px;font-size:150px;letter-spacing:-.045em"></div>
   <div class="text" id="tTag" style="top:700px;font-size:56px;font-weight:700;letter-spacing:-.025em"></div>
+  <div class="text" id="tBy" style="top:840px;font-size:30px;font-weight:600;letter-spacing:-.01em;color:rgba(27,42,74,.6)">A Mia DiPerna production · MGMT 342</div>
 
   <svg id="cursor" viewBox="0 0 34 46"><path d="M4 4 L4 38 L13 30 L19 43 L25 40 L19 28 L31 28 Z" fill="#1B2A4A" stroke="#FFFFFF" stroke-width="3" stroke-linejoin="round"/></svg>
 </div>
@@ -505,6 +506,9 @@ function seek(t) {
   // tagline lands word-pair by word-pair, last word on the song's final hit
   [[0, 1, B(38)], [2, 2, B(39)], [3, 3, B(40)]].forEach(([a, b, tt]) => { for (let k = a; k <= b; k++) words([tag[k]], t, tt - .18 + (k - a) * .07, null, 0, .45); });
   show($('tTag'), t > 40);
+  // credit line fades up after the tagline, fully in by 42.3s (the 12-second cut loops on that frame)
+  const byK = E.out(prog(t, 41.85, 42.3));
+  set($('tBy'), { opacity: byK, transform: `translateY(${12 * (1 - byK)}px)`, visibility: byK > .01 ? 'visible' : 'hidden' });
 
   // ===== cursor (drives the app with real clicks) =====
   const C = [

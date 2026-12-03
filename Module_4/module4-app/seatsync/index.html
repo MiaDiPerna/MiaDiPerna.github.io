@@ -170,6 +170,8 @@ footer { border-top: 1px solid var(--line); padding: 28px 0; font-size: 15px; co
 #app .detail span:nth-child(even) { text-align: right }
 
 #app .warn { background: var(--warn-bg); border: 1px solid var(--flag); border-radius: 14px; padding: 10px 14px; font-size: 14px; font-weight: 600 }
+#app .warn.ex { background: #EEF2F8; border-color: var(--navy); font-weight: 500 }
+#app .warn.ex .link { padding: 4px 0 0; display: block }
 #app .warn.over { background: #FDECEA; border-color: #B3261E; color: #7A1A14 }
 #app .pill.over { background: #B3261E; color: #FFFFFF }
 
@@ -251,6 +253,10 @@ footer { border-top: 1px solid var(--line); padding: 28px 0; font-size: 15px; co
                 <div class="err" id="site-err"></div>
                 <div class="card" id="site-card"><ul class="split" id="site-list"></ul></div>
                 <button class="btn" id="to-home" style="margin-top:6px" disabled>Continue</button>
+                <div id="try-box" class="stack" style="margin-top:14px">
+                  <p class="hint" style="text-align:center">Just looking around?</p>
+                  <button class="btn ghost" id="try-example">Try with example data</button>
+                </div>
               </div>
             </section>
 
@@ -258,6 +264,7 @@ footer { border-top: 1px solid var(--line); padding: 28px 0; font-size: 15px; co
             <section class="screen" id="home" aria-labelledby="t-home">
               <div class="top"><div class="brand">SeatSync</div><h1 id="t-home">Home</h1></div>
               <div class="body">
+                <div id="example-note"></div>
                 <div id="home-warn" class="stack"></div>
                 <div id="game-list" class="stack"></div>
                 <button class="btn ghost" id="open-add-game">+ Add game</button>
@@ -559,7 +566,33 @@ function renderSites() {
     <button class="x" data-del-site="${s.id}" aria-label="Remove ${esc(s.name)}">Remove</button></li>`).join('');
   $('#to-home').disabled = data.sites.length === 0;
   $('#connect-back').hidden = data.sites.length === 0;
+  $('#try-box').hidden = data.sites.length > 0;
 }
+
+// ---------- Example data: lets someone see the whole app in one tap ----------
+// Made-up numbers, with game dates counted from today so they're always upcoming.
+function exampleData() {
+  const day = (k) => { const d = new Date(); d.setDate(d.getDate() + k); return d.toISOString().slice(0, 10); };
+  const ago = (min) => Date.now() - min * 60000;
+  const sites = ['Team website', 'Ticketmaster', 'SeatGeek', 'StubHub'].map((name, i) => ({ id: 'ex' + i, name }));
+  const sold = (a) => Object.fromEntries(a.map((v, i) => ['ex' + i, v]));
+  return {
+    example: true, sites, staff: [],
+    games: [
+      { id: 'exg1', name: 'vs. Harbor City', date: day(2), seats: 12000, sold: sold([4210, 3980, 2140, 900]), updated: ago(45) },   // 10% left
+      { id: 'exg2', name: 'vs. Bay Rockets', date: day(9), seats: 12000, sold: sold([2105, 1840, 960, 415]), updated: ago(60 * 26) },
+      { id: 'exg3', name: 'vs. Iron Bulls', date: day(16), seats: 12000, sold: sold([4600, 4310, 2290, 860]), updated: ago(180) },  // oversold by 60
+      { id: 'exg4', name: 'vs. River Kings', date: day(23), seats: 12000, sold: {} },                                          // not entered yet
+    ],
+    payouts: { ex0: { sold: 412350, paid: 412350 }, ex1: { sold: 388920, paid: 381470 }, ex2: { sold: 201600, paid: 201600 } },
+  };
+}
+$('#try-example').addEventListener('click', () => { data = exampleData(); save(); go('home'); });
+document.addEventListener('click', (e) => {
+  if (!e.target.closest('#clear-example')) return;
+  if (!confirm('Clear the example data and start with an empty SeatSync?')) return;
+  data = blank(); save(); go('connect');
+});
 $('#site-form').addEventListener('submit', (e) => {
   e.preventDefault();
   const v = $('#site-name').value.trim();
@@ -581,6 +614,8 @@ $('#to-home').addEventListener('click', () => go('home'));
 
 // ---------- 2. Home ----------
 function renderHome() {
+  $('#example-note').innerHTML = data.example
+    ? '<div class="warn ex">You\'re looking at example data with made-up numbers.<button class="link" id="clear-example">Clear it and start my own</button></div>' : '';
   const games = [...data.games].sort((a, b) => (a.date || '9999').localeCompare(b.date || '9999'));
   $('#home-warn').innerHTML = games.filter(lowSeats).map((g) => overBy(g)
     ? `<div class="warn over" role="status">Oversold by ${n(overBy(g))} ${seatWord(overBy(g))}: ${esc(g.name)}</div>`
